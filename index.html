@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" data-theme="boys">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>SSM Movies — عالم الكارتون والأنيميشن</title>
     <meta
       name="description"
@@ -105,10 +105,12 @@
       *::before,
       *::after {
         box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
       }
 
       html {
         scroll-behavior: smooth;
+        -webkit-text-size-adjust: 100%;
       }
 
       html,
@@ -125,7 +127,7 @@
         font-family: "Segoe UI", Tahoma, Arial, sans-serif;
         -webkit-font-smoothing: antialiased;
         text-rendering: optimizeLegibility;
-        overflow-x: hidden;
+        overflow-x: clip;
         transition: background-color 200ms ease, color 180ms ease;
       }
 
@@ -2780,7 +2782,36 @@
       }
 
       /* =========================================================
-         Responsive Breakpoints
+         Touch-Device Ergonomics (Calm tap feedback, no sticky hover)
+         ========================================================= */
+      @media (hover: none) {
+        .movie-card:hover,
+        .category-card:hover,
+        .hero-poster-link:hover,
+        .actor-card:hover .actor-avatar {
+          transform: none;
+        }
+
+        .movie-card:hover .poster-img,
+        .category-card:hover .cat-art-bg {
+          transform: none;
+        }
+
+        .movie-card:active {
+          transform: scale(0.985);
+        }
+
+        .category-card:active {
+          transform: scale(0.985);
+        }
+
+        .card-fav-btn {
+          opacity: 0.92;
+        }
+      }
+
+      /* =========================================================
+         Responsive Breakpoints (Mobile-First Eye Comfort & Touch UX)
          ========================================================= */
       @media (max-width: 1024px) {
         .mega-inner {
@@ -2801,22 +2832,30 @@
         .header-nav {
           order: 3;
           width: 100%;
-          gap: 16px;
+          gap: 14px;
           padding-top: 2px;
         }
       }
 
       @media (max-width: 780px) {
+        /* Smooth scrolling on mobile GPUs */
+        html,
+        body {
+          background-attachment: scroll;
+        }
+
         /* Mega Menu becomes a clean scrollable list on phones */
         .mega-panel {
-          max-height: calc(100vh - 110px);
+          max-height: calc(100dvh - 132px);
           overflow-y: auto;
+          -webkit-overflow-scrolling: touch;
+          overscroll-behavior: contain;
         }
 
         .mega-inner {
           grid-template-columns: 1fr;
-          gap: 18px;
-          padding: 16px 16px 14px;
+          gap: 16px;
+          padding: 16px 14px 12px;
         }
 
         .mega-col-studios {
@@ -2827,52 +2866,78 @@
         }
 
         .mega-genres-grid {
-          grid-template-columns: 1fr;
-          gap: 2px;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 4px 8px;
         }
 
         .mega-item {
           min-height: 44px;
+          font-size: 13.5px;
+          padding: 8px 10px;
         }
 
         .mega-footer {
-          padding: 12px 16px 16px;
+          padding: 12px 14px 16px;
         }
 
         .hero-inner {
           flex-direction: column-reverse;
           align-items: flex-start;
-          padding: 24px 20px 28px;
-          gap: 20px;
+          padding: 22px 18px 24px;
+          gap: 16px;
+          min-height: 0;
+        }
+
+        .hero-section.has-trailer .hero-inner {
           min-height: 0;
         }
 
         .hero-poster-link {
-          width: 140px;
+          width: 112px;
+          border-radius: 13px;
         }
 
         .film-detail-inner {
-          padding: 20px 18px 28px;
+          padding: 18px 16px 24px;
+          gap: 18px;
         }
 
         .film-detail-grid {
           flex-direction: column;
           align-items: center;
-          gap: 22px;
+          gap: 18px;
         }
 
         .film-detail-poster-wrap {
-          width: min(230px, 64vw);
+          width: min(195px, 54vw);
+          border-radius: 15px;
         }
 
         .film-detail-info {
           width: 100%;
           align-items: flex-start;
+          gap: 12px;
+        }
+
+        .modal-overlay {
+          padding: 12px;
         }
 
         .modal-card {
           flex-direction: column;
           text-align: center;
+          padding: 20px 16px;
+          gap: 14px;
+          max-height: 90dvh;
+          overflow-y: auto;
+          border-radius: 20px;
+        }
+
+        .modal-close {
+          width: 40px;
+          height: 40px;
+          top: 12px;
+          left: 12px;
         }
 
         .modal-body {
@@ -2880,20 +2945,155 @@
         }
 
         .modal-poster {
-          width: 140px;
+          width: 132px;
         }
-      }
 
-      @media (max-width: 640px) {
-        .header-inner {
-          padding: 8px 14px;
+        .modal-title {
+          font-size: 19px;
+        }
+
+        .modal-actions {
+          width: 100%;
+          justify-content: center;
+        }
+
+        .trailer-modal-card {
+          padding: 14px;
+          border-radius: 18px;
           gap: 10px;
         }
 
+        .trailer-modal-title {
+          font-size: 15.5px;
+        }
+      }
+
+      @media (max-width: 680px) {
+        /* Calm, uncluttered floating accents on small phone screens */
+        .bg-shape {
+          opacity: 0.11;
+        }
+
+        .bg-shape.bs-5,
+        .bg-shape.bs-6,
+        .bg-shape.bs-7,
+        .bg-shape.bs-8,
+        .hdr-shape.hs-3,
+        .hdr-shape.hs-4,
+        .hdr-shape.hs-6 {
+          display: none;
+        }
+
+        .hdr-shape {
+          opacity: 0.24;
+        }
+
+        /* Compact, thumb-friendly 3-row mobile header:
+           Row 1: Logo (right) + Boys/Girls switch (left)
+           Row 2: Full-width comfortable search bar
+           Row 3: Single-line swipeable nav bar */
+        .site-header {
+          padding-top: env(safe-area-inset-top, 0px);
+        }
+
+        .header-inner {
+          display: grid;
+          grid-template-columns: auto 1fr;
+          align-items: center;
+          row-gap: 8px;
+          column-gap: 10px;
+          padding: 8px 14px 10px;
+        }
+
+        .brand-group {
+          grid-column: 1;
+          grid-row: 1;
+        }
+
         .brand-logo-img {
-          height: 58px;
+          height: 48px;
           width: auto;
-          max-width: 162px;
+          max-width: 136px;
+        }
+
+        .controls-group {
+          display: contents;
+        }
+
+        .theme-switch {
+          grid-column: 2;
+          grid-row: 1;
+          justify-self: end;
+          padding: 3px;
+          border-radius: 12px;
+        }
+
+        .theme-btn {
+          height: 32px;
+          padding: 0 10px;
+          font-size: 12px;
+          gap: 4px;
+        }
+
+        .search-wrap {
+          grid-column: 1 / -1;
+          grid-row: 2;
+          width: 100%;
+          min-width: 0;
+        }
+
+        .search-input {
+          height: 42px;
+          font-size: 16px;
+          padding: 0 40px 0 38px;
+          border-radius: 13px;
+        }
+
+        .search-icon {
+          right: 13px;
+          width: 17px;
+          height: 17px;
+        }
+
+        .search-clear {
+          left: 6px;
+          width: 32px;
+          height: 32px;
+        }
+
+        .header-nav {
+          grid-column: 1 / -1;
+          grid-row: 3;
+          order: unset;
+          width: auto;
+          margin: 0 -14px;
+          padding: 0 14px 2px;
+          gap: 6px;
+          flex-wrap: nowrap;
+          overflow-x: auto;
+          -webkit-overflow-scrolling: touch;
+          scrollbar-width: none;
+        }
+
+        .header-nav::-webkit-scrollbar {
+          display: none;
+        }
+
+        .nav-link {
+          flex-shrink: 0;
+          min-height: 36px;
+          padding: 6px 11px;
+          font-size: 13.5px;
+          border-radius: 10px;
+          border-bottom: none;
+          background-color: transparent;
+        }
+
+        .nav-link.active,
+        .nav-link[aria-expanded="true"] {
+          background-color: var(--primary-soft);
+          color: var(--primary);
+          border-bottom: none;
         }
 
         .container,
@@ -2908,49 +3108,443 @@
           padding-left: 14px;
         }
 
+        .hero-wrap,
+        .category-banner-wrap,
+        .film-detail-hero-wrap {
+          margin-top: 12px;
+        }
+
         .hero-section,
         .category-banner,
         .film-detail-hero {
           border-radius: 18px;
         }
 
-        .controls-group {
-          min-width: 100%;
-          max-width: none;
+        /* Better framing for 16:9 hero trailer on portrait phones */
+        .hero-trailer-frame {
+          width: 100%;
+          height: 100%;
+          min-width: 225%;
+          min-height: 100%;
         }
 
-        .studio-grid {
-          grid-template-columns: repeat(auto-fill, minmax(162px, 1fr));
-          gap: 12px;
+        .hero-inner {
+          padding: 18px 16px 20px;
+          gap: 14px;
         }
 
-        .genre-grid {
-          grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+        .hero-kicker {
+          font-size: 12px;
+          gap: 6px;
+        }
+
+        .hero-title {
+          font-size: clamp(21px, 6vw, 27px);
+          line-height: 1.24;
+        }
+
+        .hero-synopsis-preview {
+          font-size: 13.5px;
+          line-height: 1.65;
+          -webkit-line-clamp: 3;
+        }
+
+        .hero-meta {
+          font-size: 12.5px;
+          gap: 7px;
+        }
+
+        .hero-actions {
+          width: 100%;
+          gap: 8px;
+          margin-top: 4px;
+        }
+
+        .hero-actions .btn-primary {
+          flex: 1 1 100%;
+          justify-content: center;
+          height: 44px;
+          font-size: 14.5px;
+        }
+
+        .hero-actions .btn-hero-glass {
+          flex: 1 1 auto;
+          justify-content: center;
+          height: 42px;
+          padding: 0 12px;
+          font-size: 13px;
+        }
+
+        .hero-actions .btn-icon {
+          flex: 0 0 42px;
+          width: 42px;
+          height: 42px;
+        }
+
+        .hero-poster-link {
+          width: 98px;
+          border-radius: 12px;
+        }
+
+        .hero-dots {
+          margin-top: 2px;
+          gap: 6px;
+        }
+
+        .hero-dot {
+          height: 6px;
+        }
+
+        /* Home Sections & Smooth Edge-to-Edge Shelves */
+        .home-sections {
+          gap: 26px;
+          padding: 20px 0 48px;
+        }
+
+        .section-header {
+          margin-bottom: 12px;
           gap: 10px;
+          align-items: center;
         }
 
-        .shelf-track .movie-card {
-          flex: 0 0 148px;
-          width: 148px;
+        .section-title {
+          font-size: 18.5px;
+        }
+
+        .section-subtitle {
+          font-size: 12.5px;
+        }
+
+        .text-action-btn {
+          height: 36px;
+          padding: 0 12px;
+          font-size: 12.5px;
         }
 
         .shelf-arrow-group {
           display: none;
         }
 
-        .movies-grid {
-          grid-template-columns: repeat(auto-fill, minmax(146px, 1fr));
+        .shelf-track {
+          gap: 11px;
+          padding: 6px 14px 16px;
+          margin: 0 -14px;
+          -webkit-overflow-scrolling: touch;
+          scroll-snap-type: x proximity;
+          scroll-padding-inline: 14px;
+        }
+
+        .shelf-track .movie-card {
+          flex: 0 0 140px;
+          width: 140px;
+          scroll-snap-align: start;
+        }
+
+        /* Clean 2-Column Studio & Genre Cards on Mobile */
+        .studio-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 11px;
+        }
+
+        .genre-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 10px;
+        }
+
+        .category-card {
+          aspect-ratio: 16 / 11;
+          padding: 12px;
+          border-radius: 15px;
+        }
+
+        .category-card.genre-card {
+          aspect-ratio: 16 / 10;
+          padding: 11px 12px;
+          border-radius: 14px;
+        }
+
+        .cat-poster-fan {
+          width: 46%;
+          left: 8px;
+          top: 8px;
+          bottom: 8px;
+        }
+
+        .cat-fan-img.p1 {
+          left: 22px;
+        }
+
+        .cat-fan-img.p2 {
+          display: none;
+        }
+
+        .cat-card-icon {
+          top: 9px;
+          right: 10px;
+          width: 28px;
+          height: 28px;
+          border-radius: 8px;
+        }
+
+        .genre-card .cat-card-icon {
+          width: 26px;
+          height: 26px;
+        }
+
+        .cat-card-content {
+          max-width: 86%;
+        }
+
+        .cat-card-title {
+          font-size: 15px;
+        }
+
+        .genre-card .cat-card-title {
+          font-size: 14px;
+        }
+
+        .cat-card-tagline {
+          font-size: 11px;
+        }
+
+        .cat-card-meta {
+          font-size: 11.5px;
+        }
+
+        /* Category Banner & Filters on Mobile */
+        .category-banner-inner {
+          padding: 18px 16px 20px;
           gap: 12px;
         }
 
-        .card-fav-btn {
-          opacity: 1;
+        .category-banner-icon {
+          width: 38px;
+          height: 38px;
+          border-radius: 11px;
         }
 
-        .btn-download-lg,
-        .btn-play-plain {
+        .category-banner-title {
+          font-size: clamp(20px, 5.5vw, 26px);
+        }
+
+        .category-banner-sub {
+          font-size: 13px;
+        }
+
+        .filter-toolbar {
+          padding: 14px 14px 4px;
+          gap: 10px;
+        }
+
+        .filter-row {
+          gap: 8px;
+        }
+
+        .filter-segment {
+          -webkit-overflow-scrolling: touch;
           width: 100%;
+        }
+
+        .seg-btn {
+          height: 36px;
+          padding: 0 13px;
+          font-size: 13px;
+        }
+
+        .toggle-btn {
+          height: 38px;
+          font-size: 12.5px;
+          flex: 1 1 auto;
           justify-content: center;
+        }
+
+        .catalog-section {
+          padding: 12px 14px 52px;
+        }
+
+        /* Crisp 2-Column Movie Cards Grid with Comfortable Tap Targets */
+        .movies-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 11px;
+        }
+
+        .movies-grid.dense {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 8px;
+        }
+
+        .movie-card {
+          border-radius: 15px;
+        }
+
+        .card-fav-btn {
+          opacity: 0.92;
+          width: 34px;
+          height: 34px;
+          top: 7px;
+          left: 7px;
+        }
+
+        .card-body {
+          padding: 10px 10px 11px;
+          gap: 7px;
+        }
+
+        .movie-title {
+          font-size: 13px;
+          line-height: 1.44;
+        }
+
+        .meta-info {
+          font-size: 11px;
+        }
+
+        .card-download-btn {
+          width: 34px;
+          height: 34px;
+          border-radius: 10px;
+          margin: -3px -2px -3px 0;
+        }
+
+        .download-arrow {
+          width: 15px;
+          height: 15px;
+        }
+
+        /* Film Details Page Mobile Readability */
+        .film-detail-page {
+          padding-bottom: 48px;
+        }
+
+        .film-detail-title {
+          font-size: clamp(22px, 6vw, 29px);
+          line-height: 1.24;
+        }
+
+        .detail-hero-synopsis {
+          font-size: 14.5px;
+          line-height: 1.8;
+        }
+
+        .film-detail-facts {
+          font-size: 13px;
+          gap: 8px 12px;
+        }
+
+        .film-detail-actions {
+          width: 100%;
+          gap: 9px;
+        }
+
+        .btn-download-lg {
+          width: 100%;
+          height: 48px;
+          font-size: 15px;
+          justify-content: center;
+          border-radius: 14px;
+        }
+
+        .btn-play-plain {
+          flex: 1 1 auto;
+          height: 46px;
+          font-size: 14px;
+          justify-content: center;
+          border-radius: 14px;
+        }
+
+        .btn-fav-lg {
+          flex: 1 1 auto;
+          height: 46px;
+          justify-content: center;
+          border-radius: 14px;
+        }
+
+        .film-detail-body {
+          margin-top: 16px;
+          gap: 16px;
+        }
+
+        .detail-card,
+        .trailer-player-card {
+          padding: 16px;
+          border-radius: 18px;
+        }
+
+        .detail-card-heading,
+        .trailer-player-title {
+          font-size: 16px;
+          margin-bottom: 12px;
+        }
+
+        .actors-row {
+          gap: 14px;
+          padding: 2px 2px 6px;
+          -webkit-overflow-scrolling: touch;
+        }
+
+        .actor-card {
+          flex: 0 0 84px;
+          width: 84px;
+          gap: 7px;
+        }
+
+        .actor-avatar {
+          width: 70px;
+          height: 70px;
+        }
+
+        .actor-initials {
+          font-size: 22px;
+        }
+
+        .actor-name {
+          font-size: 12px;
+          line-height: 1.38;
+        }
+
+        .credits-list {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 10px;
+        }
+
+        .credit-item {
+          padding: 10px 12px;
+          border-radius: 12px;
+        }
+
+        .credit-label {
+          font-size: 11.5px;
+        }
+
+        .credit-value {
+          font-size: 13.5px;
+        }
+
+        .trailer-frame-wrap {
+          border-radius: 12px;
+        }
+
+        .film-detail-related {
+          margin-top: 24px;
+        }
+      }
+
+      @media (max-width: 440px) {
+        .cat-card-tagline {
+          display: none;
+        }
+
+        .mega-genres-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .movies-grid.dense {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 10px;
+        }
+
+        .credits-list {
+          grid-template-columns: 1fr;
         }
       }
 
