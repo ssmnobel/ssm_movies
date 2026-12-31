@@ -3235,12 +3235,59 @@
           padding: 12px 14px 16px;
         }
 
+        /* Mobile hero: poster on the right, title/meta beside it */
         .hero-inner {
-          flex-direction: column-reverse;
-          align-items: flex-start;
+          display: grid;
+          grid-template-columns: auto 1fr;
+          grid-template-areas:
+            "poster kicker"
+            "poster title"
+            "poster meta"
+            "syn syn"
+            "act act"
+            "dots dots";
+          align-items: start;
+          column-gap: 14px;
+          row-gap: 8px;
           padding: 22px 18px 24px;
-          gap: 16px;
           min-height: 0;
+        }
+
+        .hero-inner .hero-info {
+          display: contents;
+        }
+
+        .hero-inner .hero-poster-link {
+          grid-area: poster;
+          align-self: start;
+          width: 104px;
+        }
+
+        .hero-inner .hero-kicker {
+          grid-area: kicker;
+          align-self: end;
+        }
+
+        .hero-inner .hero-title {
+          grid-area: title;
+        }
+
+        .hero-inner .hero-meta {
+          grid-area: meta;
+        }
+
+        .hero-inner .hero-synopsis-preview {
+          grid-area: syn;
+          margin-top: 6px;
+        }
+
+        .hero-inner .hero-actions {
+          grid-area: act;
+          margin-top: 8px;
+        }
+
+        .hero-inner .hero-dots {
+          grid-area: dots;
         }
 
         .hero-section.has-trailer .hero-inner {
@@ -6129,8 +6176,12 @@
           const wrap = document.createElement("div");
           wrap.className = "hero-wrap";
 
+          const allowHeroTrailer = !window.matchMedia(
+            "(max-width: 780px)"
+          ).matches;
+
           const section = document.createElement("section");
-          section.className = film.trailerId
+          section.className = film.trailerId && allowHeroTrailer
             ? "hero-section has-trailer"
             : "hero-section";
           section.setAttribute("aria-label", "اقتراح مميز");
@@ -6148,7 +6199,7 @@
           section.appendChild(backdrop);
 
           let trailerIframe = null;
-          if (film.trailerId) {
+          if (film.trailerId && allowHeroTrailer) {
             const trailerLayer = document.createElement("div");
             trailerLayer.className = "hero-trailer-layer";
             trailerLayer.setAttribute("aria-hidden", "true");
@@ -6334,7 +6385,9 @@
               }
             });
             actions.appendChild(soundBtn);
+          }
 
+          if (film.trailerId) {
             const fullTrailerBtn = document.createElement("button");
             fullTrailerBtn.type = "button";
             fullTrailerBtn.className = "btn-hero-glass";
