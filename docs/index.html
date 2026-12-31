@@ -1068,11 +1068,14 @@
 
       .hero-title {
         margin: 0;
+        max-width: 100%;
         font-size: clamp(26px, 3.4vw, 44px);
         font-weight: 800;
         line-height: 1.18;
         color: #ffffff;
         text-wrap: balance;
+        overflow-wrap: anywhere;
+        word-break: break-word;
         text-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
       }
 
@@ -3490,9 +3493,16 @@
           gap: 6px;
         }
 
+        .hero-info {
+          max-width: 100%;
+        }
+
         .hero-title {
+          max-width: 100%;
           font-size: clamp(21px, 6vw, 27px);
           line-height: 1.24;
+          overflow-wrap: anywhere;
+          word-break: break-word;
         }
 
         .hero-synopsis-preview {
@@ -3913,54 +3923,6 @@
         }
       }
 
-      /* Site footer + visit counter */
-      .site-footer {
-        margin: 40px 0 0;
-        padding: 22px 18px 30px;
-        border-top: 1px solid var(--border);
-      }
-
-      .footer-inner {
-        max-width: 1240px;
-        margin: 0 auto;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 14px;
-        flex-wrap: wrap;
-      }
-
-      .footer-brand {
-        font-weight: 800;
-        font-size: 14px;
-        color: var(--muted);
-        letter-spacing: 0.2px;
-      }
-
-      .visit-counter {
-        display: inline-flex;
-        align-items: center;
-        gap: 7px;
-        padding: 7px 13px;
-        border-radius: 999px;
-        border: 1px solid var(--border);
-        background-color: var(--bg-subtle);
-        color: var(--muted);
-        font-size: 12.5px;
-        font-weight: 800;
-      }
-
-      .visit-counter svg {
-        width: 16px;
-        height: 16px;
-        color: var(--primary);
-      }
-
-      .visit-counter #visitCountValue {
-        color: var(--text-strong);
-        font-size: 13.5px;
-      }
-
       /* Language Toggle (globe button) */
       .lang-toggle {
         display: inline-flex;
@@ -4368,20 +4330,6 @@
         <p class="status-sub">جاري تجهيز عالم الكارتون…</p>
       </div>
     </main>
-
-    <footer class="site-footer">
-      <div class="footer-inner">
-        <span class="footer-brand">SSM Movies</span>
-        <span class="visit-counter" id="visitCounter" hidden>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" />
-            <circle cx="12" cy="12" r="3" />
-          </svg>
-          <span id="visitCountValue">—</span>
-          <span id="visitCountLabel">زيارة</span>
-        </span>
-      </div>
-    </footer>
 
     <!-- Surprise Me Random Cartoon Modal -->
     <div
@@ -4851,40 +4799,30 @@
         applyLang(currentLang, true);
 
         // =========================================================
-        // Visit counter (Apps Script endpoint, JSONP)
-        // Leave VISITS_ENDPOINT empty until the counter script is deployed.
+        // Private usage counter (Apps Script endpoint, silent beacon)
+        // Nothing is shown on the page: the numbers are read privately.
         // =========================================================
-        const VISITS_ENDPOINT = "";
+        const COUNTER_ENDPOINT =
+          "https://script.google.com/macros/s/AKfycbwGKxBTs9ukHj5mgPlCXSlk2qAB6iOpDrKu0EvN_7Yv07hPqBAsZVtmaMldILhveafoCg/exec";
 
-        function loadVisitCounter() {
-          const wrap = document.getElementById("visitCounter");
-          if (!wrap || !VISITS_ENDPOINT) return;
-          const cbName = "ssmVisitCb" + Date.now();
-          window[cbName] = function (data) {
-            const val = document.getElementById("visitCountValue");
-            const label = document.getElementById("visitCountLabel");
-            const total = data && Number(data.total);
-            if (val && Number.isFinite(total) && total > 0) {
-              val.textContent = total.toLocaleString(isEn() ? "en-US" : "ar-EG");
+        function pingCounter(kind, filmName) {
+          try {
+            let url =
+              COUNTER_ENDPOINT +
+              "?e=" + encodeURIComponent(kind || "visit") +
+              "&t=" + Date.now();
+            if (filmName) {
+              url += "&f=" + encodeURIComponent(filmName);
             }
-            if (label) label.textContent = t("زيارة", "visits");
-            wrap.hidden = false;
-            try {
-              delete window[cbName];
-            } catch (_) {
-              window[cbName] = undefined;
+            if (navigator.sendBeacon) {
+              navigator.sendBeacon(url);
+              return;
             }
-          };
-          const script = document.createElement("script");
-          script.src =
-            VISITS_ENDPOINT +
-            (VISITS_ENDPOINT.indexOf("?") === -1 ? "?" : "&") +
-            "callback=" + cbName;
-          script.onerror = function () {};
-          document.body.appendChild(script);
+            fetch(url, { mode: "no-cors", keepalive: true }).catch(function () {});
+          } catch (_) {}
         }
 
-        loadVisitCounter();
+        pingCounter("visit");
 
         // =========================================================
         // Favorites (localStorage)
@@ -7438,6 +7376,9 @@
             const dlBtn = document.createElement("a");
             dlBtn.className = "btn-download-lg";
             dlBtn.href = film.downloadUrl;
+            dlBtn.addEventListener("click", function () {
+              pingCounter("download", film.name);
+            });
             dlBtn.target = "_blank";
             dlBtn.rel = "noopener noreferrer";
             dlBtn.appendChild(
