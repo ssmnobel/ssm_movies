@@ -3913,6 +3913,107 @@
           animation: none !important;
         }
       }
+
+      /* Language Toggle (globe button) */
+      .lang-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        padding: 0;
+        border-radius: 50%;
+        border: 1px solid var(--border);
+        background-color: var(--bg-subtle);
+        color: var(--text-strong);
+        font-family: inherit;
+        font-size: 12.5px;
+        font-weight: 800;
+        cursor: pointer;
+        flex-shrink: 0;
+        transition: background-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
+      }
+
+      .lang-toggle:hover {
+        background-color: var(--card);
+        color: var(--primary);
+        box-shadow: 0 2px 8px rgba(15, 39, 92, 0.12);
+      }
+
+      .lang-toggle svg {
+        width: 20px;
+        height: 20px;
+        flex-shrink: 0;
+        transition: transform 420ms ease;
+      }
+
+      .lang-toggle:hover svg {
+        transform: rotate(18deg);
+      }
+
+      .lang-toggle:focus-visible {
+        outline: 2px solid var(--primary);
+        outline-offset: 2px;
+      }
+
+      .theme-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 46px;
+        height: 46px;
+        padding: 0;
+        border-radius: 50%;
+        border: none;
+        background: transparent;
+        color: var(--primary);
+        cursor: pointer;
+        flex-shrink: 0;
+        transition: transform 160ms ease, box-shadow 160ms ease, opacity 160ms ease;
+      }
+
+      .theme-toggle:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 3px 10px rgba(15, 39, 92, 0.16);
+      }
+
+      .theme-toggle:focus-visible {
+        outline: 2px solid var(--primary);
+        outline-offset: 2px;
+      }
+
+      .theme-toggle-group {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        flex-shrink: 0;
+      }
+
+      .theme-toggle svg {
+        width: 44px;
+        height: 44px;
+        display: block;
+      }
+
+      .theme-toggle[aria-pressed="false"] {
+        opacity: 0.55;
+      }
+
+      .theme-toggle[aria-pressed="true"] {
+        opacity: 1;
+        box-shadow: 0 0 0 2.5px var(--primary), 0 2px 8px rgba(15, 39, 92, 0.18);
+      }
+
+      .theme-toggle.is-spinning svg {
+        animation: themeIconSpin 520ms cubic-bezier(0.34, 1.4, 0.64, 1);
+      }
+
+      @keyframes themeIconSpin {
+        0% { transform: rotate(0deg) scale(1); }
+        45% { transform: rotate(180deg) scale(0.55); }
+        100% { transform: rotate(360deg) scale(1); }
+      }
+
     </style>
   </head>
   <body>
@@ -4140,52 +4241,60 @@
             </button>
           </div>
 
-          <div class="theme-switch" role="group" aria-label="اختيار الثيم">
+          <button
+            type="button"
+            class="lang-toggle"
+            id="langToggleBtn"
+            aria-label="تغيير اللغة"
+            title="تغيير اللغة"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M3 12h18" />
+              <path d="M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9Z" />
+            </svg>
+          </button>
+
+          <div class="theme-toggle-group" role="group" aria-label="اختيار الثيم">
             <button
               type="button"
-              class="theme-btn"
+              class="theme-toggle"
               id="themeBoysBtn"
-              data-theme-choice="boys"
               aria-pressed="true"
               title="ثيم الأولاد"
+              aria-label="ثيم الأولاد"
             >
-              <svg
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2.2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z" />
+                            <svg viewBox="0 0 48 48" aria-hidden="true">
+                <circle cx="24" cy="24" r="23" fill="#DCE9FF" />
+                <circle cx="24" cy="26" r="12.5" fill="#F3C79C" />
+                <path d="M11.5 25.5c0-7.5 5-12.5 12.5-12.5s12.5 5 12.5 12.5c0-2.6-1-4.6-2.6-5.9-2 1.4-5.3 2.2-9.9 2.2-3.4 0-6.6-.6-8.9-1.8-2.3 1.3-3.6 3.2-3.6 5.5Z" fill="#3B2C26" />
+                <circle cx="19.4" cy="26.5" r="1.7" fill="#2A211D" />
+                <circle cx="28.6" cy="26.5" r="1.7" fill="#2A211D" />
+                <path d="M20 32c1.9 1.8 6.1 1.8 8 0" stroke="#B96A47" stroke-width="1.8" fill="none" stroke-linecap="round" />
+                <circle cx="15.5" cy="30" r="1.9" fill="#F0A98E" opacity="0.65" />
+                <circle cx="32.5" cy="30" r="1.9" fill="#F0A98E" opacity="0.65" />
               </svg>
-              <span>أولاد</span>
             </button>
             <button
               type="button"
-              class="theme-btn"
+              class="theme-toggle"
               id="themeGirlsBtn"
-              data-theme-choice="girls"
               aria-pressed="false"
               title="ثيم البنات"
+              aria-label="ثيم البنات"
             >
-              <svg
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2.2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z" />
+                            <svg viewBox="0 0 48 48" aria-hidden="true">
+                <circle cx="24" cy="24" r="23" fill="#FFE2EF" />
+                <path d="M11 30c0-9 5.5-15.5 13-15.5S37 21 37 30c0 4.5-2 8-5 10V27c0-4.6-3.2-7.5-8-7.5S16 22.4 16 27v13c-3-2-5-5.5-5-10Z" fill="#5A3524" />
+                <circle cx="24" cy="26.5" r="10.5" fill="#F7CDA6" />
+                <path d="M13.6 25.5c1.4-6 5.3-9.5 10.4-9.5s9 3.5 10.4 9.5c-1.6-2.2-4.6-3.4-8.2-3.4h-4.4c-3.6 0-6.6 1.2-8.2 3.4Z" fill="#5A3524" />
+                <circle cx="20.2" cy="26.8" r="1.6" fill="#2A211D" />
+                <circle cx="27.8" cy="26.8" r="1.6" fill="#2A211D" />
+                <path d="M21 32c1.6 1.6 4.4 1.6 6 0" stroke="#C2704C" stroke-width="1.7" fill="none" stroke-linecap="round" />
+                <circle cx="16.6" cy="29.8" r="1.7" fill="#F29BB4" opacity="0.7" />
+                <circle cx="31.4" cy="29.8" r="1.7" fill="#F29BB4" opacity="0.7" />
+                <path d="M32.5 12.5c1.6-1.4 3.4-1.2 4 .4.6 1.6-.6 3-2.4 3.2-1.8.2-3-.9-3-2.2 0-.6.6-1 1.4-1.4Z" fill="#FF5C9B" />
               </svg>
-              <span>بنات</span>
             </button>
           </div>
         </div>
@@ -4522,6 +4631,7 @@
         const megaBackdrop = document.getElementById("megaBackdrop");
         const themeBoysBtn = document.getElementById("themeBoysBtn");
         const themeGirlsBtn = document.getElementById("themeGirlsBtn");
+
         const metaThemeColor = document.getElementById("metaThemeColor");
         const surpriseModal = document.getElementById("surpriseModal");
         const surpriseCard = document.getElementById("surpriseCard");
@@ -4570,8 +4680,12 @@
           const safe = themeName === "girls" ? "girls" : "boys";
           currentTheme = safe;
           document.documentElement.setAttribute("data-theme", safe);
-          themeBoysBtn.setAttribute("aria-pressed", safe === "boys" ? "true" : "false");
-          themeGirlsBtn.setAttribute("aria-pressed", safe === "girls" ? "true" : "false");
+          if (themeBoysBtn) {
+            themeBoysBtn.setAttribute("aria-pressed", safe === "boys" ? "true" : "false");
+          }
+          if (themeGirlsBtn) {
+            themeGirlsBtn.setAttribute("aria-pressed", safe === "girls" ? "true" : "false");
+          }
           if (metaThemeColor) {
             metaThemeColor.setAttribute("content", safe === "girls" ? "#fff1f6" : "#eef6ff");
           }
@@ -4580,13 +4694,100 @@
           } catch (_) {}
         }
 
-        themeBoysBtn.addEventListener("click", function () {
-          applyTheme("boys");
-        });
-        themeGirlsBtn.addEventListener("click", function () {
-          applyTheme("girls");
-        });
+        function spinThemeBtn(btn) {
+          if (!btn) return;
+          btn.classList.remove("is-spinning");
+          void btn.offsetWidth;
+          btn.classList.add("is-spinning");
+          window.setTimeout(function () {
+            btn.classList.remove("is-spinning");
+          }, 560);
+        }
+
+        if (themeBoysBtn) {
+          themeBoysBtn.addEventListener("click", function () {
+            if (currentTheme === "boys") return;
+            applyTheme("boys");
+            spinThemeBtn(themeBoysBtn);
+          });
+        }
+        if (themeGirlsBtn) {
+          themeGirlsBtn.addEventListener("click", function () {
+            if (currentTheme === "girls") return;
+            applyTheme("girls");
+            spinThemeBtn(themeGirlsBtn);
+          });
+        }
         applyTheme(currentTheme);
+
+        // =========================================================
+        // Language Switch (عربي / English) with localStorage persistence
+        // =========================================================
+        const LANG_STORAGE_KEY = "ssm_movies_lang_v1";
+        const langToggleBtn = document.getElementById("langToggleBtn");
+        let currentLang = "ar";
+        try {
+          const savedLang = localStorage.getItem(LANG_STORAGE_KEY);
+          if (savedLang === "en") currentLang = "en";
+        } catch (_) {}
+
+        function isEn() {
+          return currentLang === "en";
+        }
+
+        function t(ar, en) {
+          return isEn() ? en : ar;
+        }
+
+        function applyChromeLang() {
+          const homeBtn = document.querySelector('.nav-link[data-nav="home"]');
+          if (homeBtn) homeBtn.textContent = t("الرئيسية", "Home");
+          const catSpan = document.querySelector("#megaMenuTrigger > span");
+          if (catSpan) catSpan.textContent = t("التصنيفات", "Categories");
+          const newBtn = document.querySelector('.nav-link[data-nav="new"]');
+          if (newBtn) newBtn.textContent = t("أحدث الإضافات", "New");
+          const favSpan = document.querySelector('.nav-link[data-nav="favorites"] > span');
+          if (favSpan) favSpan.textContent = t("المفضلة", "Favorites");
+          const searchInput = document.getElementById("searchInput");
+          if (searchInput) {
+            searchInput.setAttribute(
+              "placeholder",
+              t("ابحث عن فيلم أو تصنيف…", "Search films or genres…")
+            );
+          }
+          if (langToggleBtn) {
+            langToggleBtn.setAttribute(
+              "aria-label",
+              isEn() ? "Change language to Arabic" : "تغيير اللغة إلى الإنجليزية"
+            );
+            langToggleBtn.title = isEn()
+              ? "Change language to Arabic"
+              : "تغيير اللغة إلى الإنجليزية";
+          }
+        }
+
+        function applyLang(langName, skipRender) {
+          currentLang = langName === "en" ? "en" : "ar";
+          document.documentElement.setAttribute(
+            "lang",
+            isEn() ? "en" : "ar"
+          );
+          document.documentElement.setAttribute("dir", isEn() ? "ltr" : "rtl");
+          try {
+            localStorage.setItem(LANG_STORAGE_KEY, currentLang);
+          } catch (_) {}
+          applyChromeLang();
+          if (!skipRender && typeof renderApp === "function") {
+            renderApp();
+          }
+        }
+
+        if (langToggleBtn) {
+          langToggleBtn.addEventListener("click", function () {
+            applyLang(isEn() ? "ar" : "en");
+          });
+        }
+        applyLang(currentLang, true);
 
         // =========================================================
         // Favorites (localStorage)
@@ -4868,6 +5069,27 @@
           return trimmed;
         }
 
+        function runtimeLabel(film) {
+          if (!film) return "";
+          if (!isEn()) return film.runtime || "";
+          const raw = String(film.runtimeRaw || "").trim();
+          if (!/^\d+$/.test(raw)) return film.runtime || "";
+          const total = Number(raw);
+          const h = Math.floor(total / 60);
+          const m = total % 60;
+          if (h === 0) return m + "m";
+          return m === 0 ? h + "h" : h + "h " + m + "m";
+        }
+
+        function votesLabel(film) {
+          if (!film) return "";
+          if (!isEn()) return film.voteCount || "";
+          const raw = String(film.voteCountRaw || "").replace(/,/g, "").trim();
+          const n = Number(raw);
+          if (!Number.isFinite(n) || n <= 0) return film.voteCount || "";
+          return n.toLocaleString("en-US") + (n === 1 ? " vote" : " votes");
+        }
+
         function safeDecodeUri(str) {
           try {
             return decodeURIComponent(str);
@@ -4940,6 +5162,11 @@
             return "voteCount";
           if (norm === "التصنيف العمري" || /التصنيف العمري|تصنيف عمري|الفئة العمرية|age rating|certification|mpaa/.test(norm))
             return "ageRating";
+          if (
+            /english|انجليزي|انجليزى/.test(norm) &&
+            /وصف|قصص|قصه|قصة|synopsis|overview|plot|description|story/.test(norm)
+          )
+            return "synopsisEn";
           if (norm === "وصف القصص" || /وصف القصص|وصف القصة|القصة|وصف|synopsis|overview|plot|description/.test(norm))
             return "synopsis";
           if (norm === "التقييم" || /^تقييم$|rating|score|imdb|tmdb/.test(norm))
@@ -4966,6 +5193,7 @@
             runtime: -1,
             genre: -1,
             synopsis: -1,
+            synopsisEn: -1,
             rating: -1,
             voteCount: -1,
             director: -1,
@@ -5864,7 +6092,7 @@
           if (film.rating) parts.push({ t: "★ " + film.rating, ltr: true });
           if (film.yearText || film.year)
             parts.push({ t: film.yearText || String(film.year), ltr: false });
-          if (film.runtime) parts.push({ t: film.runtime, ltr: false });
+          if (runtimeLabel(film)) parts.push({ t: runtimeLabel(film), ltr: false });
           if (film.ageRating) parts.push({ t: film.ageRating, ltr: false });
           if (film.quality) parts.push({ t: film.quality, ltr: false });
           if (film.sizeText) parts.push({ t: film.sizeText, ltr: true });
@@ -6034,7 +6262,8 @@
           if (film.synopsis) {
             const synPreview = document.createElement("p");
             synPreview.className = "hero-synopsis-preview";
-            synPreview.textContent = film.synopsis;
+            synPreview.textContent =
+              isEn() && film.synopsisEn ? film.synopsisEn : film.synopsis;
             info.appendChild(synPreview);
           }
           info.appendChild(actions);
@@ -6686,7 +6915,7 @@
 
           const hero = document.createElement("section");
           hero.className = "film-detail-hero";
-          hero.setAttribute("aria-label", "تفاصيل الفيلم");
+          hero.setAttribute("aria-label", t("تفاصيل الفيلم", "Film details"));
 
           // Banner uses صورة الغلاف الخلفي when available
           const backdrop = document.createElement("div");
@@ -6731,7 +6960,7 @@
             if (film.voteCount) {
               const rVotes = document.createElement("span");
               rVotes.className = "film-detail-rating-votes";
-              rVotes.textContent = "(" + film.voteCount + ")";
+              rVotes.textContent = "(" + votesLabel(film) + ")";
               ratingCard.appendChild(rVotes);
             }
 
@@ -6760,8 +6989,8 @@
             ? "film-detail-fav is-fav"
             : "film-detail-fav";
           topFavBtn.setAttribute("aria-pressed", topIsFav ? "true" : "false");
-          topFavBtn.setAttribute("aria-label", "المفضلة");
-          topFavBtn.title = "المفضلة";
+          topFavBtn.setAttribute("aria-label", t("المفضلة", "Favourite"));
+          topFavBtn.title = t("المفضلة", "Favourite");
           topFavBtn.appendChild(
             createSvg(
               [
@@ -6817,11 +7046,11 @@
             );
             topWatchBtn.setAttribute(
               "aria-label",
-              active ? "في قائمة المشاهدة" : "أضف للمشاهدة"
+              active ? t("في قائمة المشاهدة", "In watchlist") : t("أضف للمشاهدة", "Add to watchlist")
             );
             topWatchBtn.title = active
-              ? "في قائمة المشاهدة"
-              : "أضف للمشاهدة";
+              ? t("في قائمة المشاهدة", "In watchlist")
+              : t("أضف للمشاهدة", "Add to watchlist");
           }
           paintWatchBtn(topInWatch);
 
@@ -6846,7 +7075,7 @@
             const backCatBtn = document.createElement("button");
             backCatBtn.type = "button";
             backCatBtn.className = "back-home-btn";
-            backCatBtn.textContent = "العودة إلى " + prevCat;
+            backCatBtn.textContent = t("العودة إلى ", "Back to ") + prevCat;
             backCatBtn.addEventListener("click", function () {
               navigateTo("category", prevCat);
             });
@@ -6935,10 +7164,12 @@
           info.appendChild(title);
 
           // وصف القصص directly under the title (hidden if empty)
-          if (film.synopsis) {
+          const synopsisText =
+            isEn() && film.synopsisEn ? film.synopsisEn : film.synopsis;
+          if (synopsisText) {
             const synopsisEl = document.createElement("p");
             synopsisEl.className = "detail-hero-synopsis";
-            synopsisEl.textContent = film.synopsis;
+            synopsisEl.textContent = synopsisText;
             synopsisElRef = synopsisEl;
             info.appendChild(synopsisEl);
           }
@@ -6982,10 +7213,10 @@
             factItems.push(el);
           }
 
-          if (film.runtime) {
+          if (runtimeLabel(film)) {
             const el = document.createElement("span");
             el.className = "detail-fact detail-fact-muted";
-            el.textContent = film.runtime;
+            el.textContent = runtimeLabel(film);
             factItems.push(el);
           }
 
@@ -7006,7 +7237,7 @@
           if (film.director) {
             const el = document.createElement("span");
             el.className = "detail-fact detail-fact-muted";
-            el.textContent = "إخراج " + film.director;
+            el.textContent = t("إخراج ", "Dir. ") + film.director;
             factItems.push(el);
           }
 
@@ -7041,7 +7272,7 @@
               createSvg(["M12 4v12", "m7 11 5 5 5-5", "M5 20h14"], "", 20, 20)
             );
             const dlText = document.createElement("span");
-            dlText.textContent = "تحميل الفيلم";
+            dlText.textContent = t("تحميل الفيلم", "Download");
             dlBtn.appendChild(dlText);
             if (film.sizeText) {
               const sz = document.createElement("span");
@@ -7145,7 +7376,7 @@
           }
 
           if (film.director) {
-            addInfoItem("المخرج", film.director);
+            addInfoItem(t("المخرج", "Director"), film.director);
           }
 
           if (film.rating || film.voteCount) {
@@ -7161,31 +7392,31 @@
               ratingVal.appendChild(starSpan);
               ratingVal.appendChild(rNum);
             }
-            if (film.voteCount) {
+            if (votesLabel(film)) {
               const vSpan = document.createElement("span");
               vSpan.className = "credit-sub";
               vSpan.textContent = film.rating
-                ? "(" + film.voteCount + ")"
-                : film.voteCount;
+                ? "(" + votesLabel(film) + ")"
+                : votesLabel(film);
               ratingVal.appendChild(vSpan);
             }
-            addInfoItem("التقييم", ratingVal);
+            addInfoItem(t("التقييم", "Rating"), ratingVal);
           }
 
           if (film.runtime) {
-            addInfoItem("المدة", film.runtime);
+            addInfoItem(t("المدة", "Runtime"), runtimeLabel(film));
           }
 
           if (film.genre) {
-            addInfoItem("النوع", film.genre);
+            addInfoItem(t("النوع", "Genre"), film.genre);
           }
 
           if (film.production) {
-            addInfoItem("شركة الإنتاج", film.production);
+            addInfoItem(t("شركة الإنتاج", "Studio"), film.production);
           }
 
           if (film.ageRating) {
-            addInfoItem("التصنيف العمري", film.ageRating);
+            addInfoItem(t("التصنيف العمري", "Age rating"), film.ageRating);
           }
 
           if (film.collection) {
@@ -7196,7 +7427,7 @@
             colBtn.addEventListener("click", function () {
               navigateTo("collection", film.collection);
             });
-            addInfoItem("المجموعة", colBtn);
+            addInfoItem(t("المجموعة", "Collection"), colBtn);
           }
 
           if (infoItems.length > 0) {
@@ -7204,7 +7435,7 @@
             infoCard.className = "detail-card";
             const infoHeading = document.createElement("h3");
             infoHeading.className = "detail-card-heading";
-            infoHeading.textContent = "معلومات الفيلم";
+            infoHeading.textContent = t("معلومات الفيلم", "Film info");
 
             const list = document.createElement("div");
             list.className = "credits-list";
@@ -7226,7 +7457,7 @@
             head.className = "trailer-player-head";
             const h3 = document.createElement("h3");
             h3.className = "trailer-player-title";
-            h3.textContent = "الإعلان الرسمي — " + film.name;
+            h3.textContent = t("الإعلان الرسمي — ", "Official trailer — ") + film.name;
             head.appendChild(h3);
 
             const frameWrap = document.createElement("div");
@@ -7296,7 +7527,7 @@
 
               const sideHead = document.createElement("h3");
               sideHead.className = "film-watch-side-title";
-              sideHead.textContent = "اقتراحات";
+              sideHead.textContent = t("اقتراحات", "Suggestions");
               sideCol.appendChild(sideHead);
 
               const sideList = document.createElement("div");
@@ -7362,7 +7593,7 @@
               tCol.className = "section-title-col";
               const h3 = document.createElement("h3");
               h3.className = "section-title";
-              h3.textContent = "باقي أفلام سلسلة " + film.collection;
+              h3.textContent = t("باقي أفلام سلسلة ", "More from ") + film.collection;
               tCol.appendChild(h3);
               hdr.appendChild(tCol);
 
@@ -7781,15 +8012,18 @@
               const yearText =
                 sheetYearNum !== null ? String(sheetYearNum) : rawYearText;
 
-              const runtime = formatRuntimeDisplay(
-                getCellDisplayText(row, colsMap.runtime, true)
-              );
+              const runtimeRaw = getCellDisplayText(row, colsMap.runtime, true);
+              const runtime = formatRuntimeDisplay(runtimeRaw);
               const genre = getCellDisplayText(row, colsMap.genre, true);
               const synopsis = getCellDisplayText(row, colsMap.synopsis, false);
+              const synopsisEn = getCellDisplayText(row, colsMap.synopsisEn, false);
               const rating = getCellDisplayText(row, colsMap.rating, true);
-              const voteCount = formatVoteCount(
-                getCellDisplayText(row, colsMap.voteCount, false)
+              const voteCountRaw = getCellDisplayText(
+                row,
+                colsMap.voteCount,
+                false
               );
+              const voteCount = formatVoteCount(voteCountRaw);
               const director = getCellDisplayText(row, colsMap.director, false);
               const rawCast = getCellDisplayText(row, colsMap.cast, false);
               const rawCastPhotos = getCellDisplayText(
@@ -7868,11 +8102,14 @@
                 year: year,
                 yearText: yearText,
                 runtime: runtime,
+                runtimeRaw: runtimeRaw,
                 genre: genre,
                 genreKey: genre.toLowerCase(),
                 synopsis: synopsis,
+                synopsisEn: synopsisEn,
                 rating: rating,
                 voteCount: voteCount,
+                voteCountRaw: voteCountRaw,
                 director: director,
                 directorKey: director.toLowerCase(),
                 cast: cast,
