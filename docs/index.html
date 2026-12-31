@@ -4883,12 +4883,29 @@
         const COUNTER_ENDPOINT =
           "https://script.google.com/macros/s/AKfycbwGKxBTs9ukHj5mgPlCXSlk2qAB6iOpDrKu0EvN_7Yv07hPqBAsZVtmaMldILhveafoCg/exec";
 
+        function counterVisitorId() {
+          try {
+            let v = localStorage.getItem("ssm_vid");
+            if (!v) {
+              v =
+                "v" +
+                Date.now().toString(36) +
+                Math.random().toString(36).slice(2, 10);
+              localStorage.setItem("ssm_vid", v);
+            }
+            return v;
+          } catch (_) {
+            return "";
+          }
+        }
+
         function pingCounter(kind, filmName) {
           try {
             let url =
               COUNTER_ENDPOINT +
               "?e=" + encodeURIComponent(kind || "visit") +
-              "&t=" + Date.now();
+              "&t=" + Date.now() +
+              "&v=" + encodeURIComponent(counterVisitorId());
             if (filmName) {
               url += "&f=" + encodeURIComponent(filmName);
             }
@@ -7900,6 +7917,7 @@
 
         function openFilmDetails(film) {
           if (!film) return;
+          pingCounter("view", film.name);
           if (megaMenuOpen) setMegaMenuOpen(false);
           if (currentPage !== "film") {
             previousPageContext = {
