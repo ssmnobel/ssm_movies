@@ -3242,7 +3242,7 @@
           grid-template-areas:
             "poster kicker"
             "poster title"
-            "poster meta"
+            "meta meta"
             "syn syn"
             "act act"
             "dots dots";
@@ -3274,6 +3274,20 @@
 
         .hero-inner .hero-meta {
           grid-area: meta;
+          flex-wrap: nowrap;
+          white-space: nowrap;
+          font-size: clamp(8.6px, 2.75vw, 12.5px);
+          gap: 4px;
+          letter-spacing: -0.1px;
+          margin-top: 2px;
+        }
+
+        /* Blurred trailer behind the mobile hero: motion stays, the player chrome does not read */
+        .hero-trailer-layer {
+          filter: blur(16px);
+          transform: scale(1.16);
+          mix-blend-mode: screen;
+          opacity: 0.62;
         }
 
         .hero-inner .hero-synopsis-preview {
@@ -6176,12 +6190,8 @@
           const wrap = document.createElement("div");
           wrap.className = "hero-wrap";
 
-          const allowHeroTrailer = !window.matchMedia(
-            "(max-width: 780px)"
-          ).matches;
-
           const section = document.createElement("section");
-          section.className = film.trailerId && allowHeroTrailer
+          section.className = film.trailerId
             ? "hero-section has-trailer"
             : "hero-section";
           section.setAttribute("aria-label", "اقتراح مميز");
@@ -6199,7 +6209,7 @@
           section.appendChild(backdrop);
 
           let trailerIframe = null;
-          if (film.trailerId && allowHeroTrailer) {
+          if (film.trailerId) {
             const trailerLayer = document.createElement("div");
             trailerLayer.className = "hero-trailer-layer";
             trailerLayer.setAttribute("aria-hidden", "true");
