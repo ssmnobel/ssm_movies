@@ -7767,6 +7767,9 @@
                 row.appendChild(thumb);
                 row.title = item.name;
                 row.setAttribute("aria-label", item.name);
+                row.addEventListener("click", function () {
+                  openFilmDetails(item);
+                });
                 sideList.appendChild(row);
               });
 
