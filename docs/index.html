@@ -1441,7 +1441,7 @@
         position: relative;
         display: flex;
         flex-direction: column;
-        justify-content: flex-end;
+        justify-content: space-between;
         aspect-ratio: 16 / 10;
         border-radius: 18px;
         overflow: hidden;
@@ -1450,6 +1450,7 @@
         box-shadow: var(--card-shadow);
         text-align: right;
         padding: 16px 18px;
+        gap: 10px;
         cursor: pointer;
         color: #ffffff;
         font-family: inherit;
@@ -1570,9 +1571,9 @@
       }
 
       .cat-card-icon {
-        position: absolute;
-        top: 12px;
-        right: 14px;
+        position: relative;
+        align-self: flex-start;
+        flex-shrink: 0;
         z-index: 3;
         width: 34px;
         height: 34px;
@@ -3630,8 +3631,6 @@
         }
 
         .cat-card-icon {
-          top: 9px;
-          right: 10px;
           width: 28px;
           height: 28px;
           border-radius: 8px;
@@ -3914,6 +3913,54 @@
         }
       }
 
+      /* Site footer + visit counter */
+      .site-footer {
+        margin: 40px 0 0;
+        padding: 22px 18px 30px;
+        border-top: 1px solid var(--border);
+      }
+
+      .footer-inner {
+        max-width: 1240px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+
+      .footer-brand {
+        font-weight: 800;
+        font-size: 14px;
+        color: var(--muted);
+        letter-spacing: 0.2px;
+      }
+
+      .visit-counter {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 7px 13px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background-color: var(--bg-subtle);
+        color: var(--muted);
+        font-size: 12.5px;
+        font-weight: 800;
+      }
+
+      .visit-counter svg {
+        width: 16px;
+        height: 16px;
+        color: var(--primary);
+      }
+
+      .visit-counter #visitCountValue {
+        color: var(--text-strong);
+        font-size: 13.5px;
+      }
+
       /* Language Toggle (globe button) */
       .lang-toggle {
         display: inline-flex;
@@ -4155,7 +4202,7 @@
           <h1 class="sr-only">SSM Movies</h1>
           <img
             class="brand-logo-img"
-            src="./assets/aistudio/ssm-movies-logo_ec06d758.png"
+            src="assets/aistudio/ssm-movies-logo_ec06d758.png"
             alt="SSM Movies"
           />
         </button>
@@ -4322,6 +4369,20 @@
       </div>
     </main>
 
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span class="footer-brand">SSM Movies</span>
+        <span class="visit-counter" id="visitCounter" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+          <span id="visitCountValue">—</span>
+          <span id="visitCountLabel">زيارة</span>
+        </span>
+      </div>
+    </footer>
+
     <!-- Surprise Me Random Cartoon Modal -->
     <div
       class="modal-overlay"
@@ -4351,7 +4412,7 @@
         // JSONP endpoint (Google Sheets Visualization API):
         // Paste your live Google Sheets gviz/tq?tqx=responseHandler:handleData URL here.
         const JSONP_URL = "https://docs.google.com/spreadsheets/d/1R7XHGusQDLB_DMnFqvErkrDBlnBcIP0nZjbceCejzEQ/gviz/tq?tqx=responseHandler:handleData&sheet=Movies";
-        const LOCAL_JSONP_URL = "./catalog-jsonp.js";
+        const LOCAL_JSONP_URL = "catalog-jsonp.js";
         const FAV_STORAGE_KEY = "ssm_movies_favorites_v1";
         const WATCH_STORAGE_KEY = "ssm_movies_watchlist_v1";
         const THEME_STORAGE_KEY = "ssm_movies_theme_v1";
@@ -4371,7 +4432,7 @@
           "ديزني": {
             accent: "#2563eb",
             gradient: "linear-gradient(135deg, #2563eb 0%, #1e3a8a 100%)",
-            art: "./src/assets/images/cat_disney_magic_1798686970776.jpg",
+            art: "src/assets/images/cat_disney_magic_1798686970776.jpg",
             tagline: "قلعة السحر والأميرات والحكايات الخالدة",
             icon: [
               "M3 21h18",
@@ -4384,7 +4445,7 @@
           "بيكسار": {
             accent: "#f59e0b",
             gradient: "linear-gradient(135deg, #d97706 0%, #4338ca 100%)",
-            art: "./src/assets/images/cat_pixar_wonder_1798686971694.jpg",
+            art: "src/assets/images/cat_pixar_wonder_1798686971694.jpg",
             tagline: "مغامرات مليئة بالخيال والضحك والمشاعر",
             icon: [
               "M12 2a7 7 0 0 0-7 7c0 3.2 2 5.4 3.5 7 .6.6 1 1.5 1 2.4V19h5v-.6c0-.9.4-1.8 1-2.4C17 14.4 19 12.2 19 9a7 7 0 0 0-7-7Z",
@@ -4394,7 +4455,7 @@
           "دريم ووركس": {
             accent: "#0284c7",
             gradient: "linear-gradient(135deg, #0284c7 0%, #1e3a8a 100%)",
-            art: "./src/assets/images/cat_dreamworks_moon_1798686971935.jpg",
+            art: "src/assets/images/cat_dreamworks_moon_1798686971935.jpg",
             tagline: "تنانين وأبطال ومرح فوق السحاب",
             icon: ["M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"],
           },
@@ -4410,7 +4471,7 @@
           "أنيمي ومانجا": {
             accent: "#e11d48",
             gradient: "linear-gradient(135deg, #db2777 0%, #4f46e5 100%)",
-            art: "./src/assets/images/cat_anime_ghibli_1798686972375.jpg",
+            art: "src/assets/images/cat_anime_ghibli_1798686972375.jpg",
             tagline: "روائع استوديو جيبلي والأنيمي المدبلج",
             icon: [
               "M12 3l2.5 5.2L20 9l-4 3.9.9 5.6L12 15.8 7.1 18.5 8 12.9 4 9l5.5-.8L12 3Z",
@@ -4419,7 +4480,7 @@
           "سلاسل ودمى": {
             accent: "#c026d3",
             gradient: "linear-gradient(135deg, #ec4899 0%, #7e22ce 100%)",
-            art: "./src/assets/images/cat_series_dolls_1798686974551.jpg",
+            art: "src/assets/images/cat_series_dolls_1798686974551.jpg",
             tagline: "عالم باربي ومغامرات أستريكس المحبوبة",
             icon: ["M2 9l4 10h12l4-10-5 4-5-7-5 7-5-4Z"],
           },
@@ -4436,7 +4497,7 @@
           "عربي وإقليمي": {
             accent: "#059669",
             gradient: "linear-gradient(135deg, #10b981 0%, #0369a1 100%)",
-            art: "./src/assets/images/cat_arabic_tales_1798686973577.jpg",
+            art: "src/assets/images/cat_arabic_tales_1798686973577.jpg",
             tagline: "حكايات عربية وكارتون أصيل مدبلج",
             icon: [
               "M12 2l3 6 6 1-4.5 4.2L17.8 20 12 16.8 6.2 20l1.3-6.8L3 9l6-1 3-6Z",
@@ -4790,6 +4851,42 @@
         applyLang(currentLang, true);
 
         // =========================================================
+        // Visit counter (Apps Script endpoint, JSONP)
+        // Leave VISITS_ENDPOINT empty until the counter script is deployed.
+        // =========================================================
+        const VISITS_ENDPOINT = "";
+
+        function loadVisitCounter() {
+          const wrap = document.getElementById("visitCounter");
+          if (!wrap || !VISITS_ENDPOINT) return;
+          const cbName = "ssmVisitCb" + Date.now();
+          window[cbName] = function (data) {
+            const val = document.getElementById("visitCountValue");
+            const label = document.getElementById("visitCountLabel");
+            const total = data && Number(data.total);
+            if (val && Number.isFinite(total) && total > 0) {
+              val.textContent = total.toLocaleString(isEn() ? "en-US" : "ar-EG");
+            }
+            if (label) label.textContent = t("زيارة", "visits");
+            wrap.hidden = false;
+            try {
+              delete window[cbName];
+            } catch (_) {
+              window[cbName] = undefined;
+            }
+          };
+          const script = document.createElement("script");
+          script.src =
+            VISITS_ENDPOINT +
+            (VISITS_ENDPOINT.indexOf("?") === -1 ? "?" : "&") +
+            "callback=" + cbName;
+          script.onerror = function () {};
+          document.body.appendChild(script);
+        }
+
+        loadVisitCounter();
+
+        // =========================================================
         // Favorites (localStorage)
         // =========================================================
         function loadFavorites() {
@@ -5088,6 +5185,81 @@
           const n = Number(raw);
           if (!Number.isFinite(n) || n <= 0) return film.voteCount || "";
           return n.toLocaleString("en-US") + (n === 1 ? " vote" : " votes");
+        }
+
+        const AR_EN_TERMS = {
+  "ديزني": "Disney",
+  "استوديوهات أخرى": "Other studios",
+  "مغامرات": "Adventure",
+  "دريم ووركس": "DreamWorks",
+  "بيكسار": "Pixar",
+  "عائلي": "Family",
+  "كوميدي": "Comedy",
+  "سلاسل ودمى": "Series & toys",
+  "أنيمي ومانجا": "Anime & manga",
+  "أنيمي": "Anime",
+  "تعليمي": "Educational",
+  "كلاسيكي": "Classic",
+  "أبطال خارقين": "Superheroes",
+  "عائلي حي": "Live-action family",
+  "خيال علمي": "Sci-fi",
+  "أكشن": "Action",
+  "موسيقي": "Musical",
+  "تاريخي": "Historical",
+  "عربي وإقليمي": "Arabic & regional",
+  "ديني": "Religious",
+  "رعب": "Horror",
+  "رياضي": "Sports",
+  "دراما": "Drama",
+  "خيال": "Fantasy",
+  "رومانسي": "Romance",
+  "غموض": "Mystery",
+  "الحديثة": "Modern",
+  "كلاسيكيات": "Classics",
+  "باربي": "Barbie",
+  "إلومينيشن": "Illumination",
+  "وارنر": "Warner",
+  "جيبلي": "Ghibli",
+  "سوني": "Sony",
+  "شونين": "Shonen",
+  "بلو سكاي": "Blue Sky",
+  "كلاسيكي أدبي": "Literary classics",
+  "نيكلوديون": "Nickelodeon",
+  "نتفليكس": "Netflix",
+  "أستريكس": "Asterix",
+  "عربي": "Arabic",
+  "أسطوري": "Mythical",
+  "مدبلج": "Dubbed",
+  "أفلام قصيرة": "Short films",
+  "شرقي": "Oriental",
+  "تركي": "Turkish",
+  "أفلام": "Films",
+  "فيلم تلفزيوني": "TV movie",
+  "حربي": "War",
+  "جريمة": "Crime",
+  "وثائقي": "Documentary",
+  "مغامرة": "Adventure"
+};
+        function trTerm(value) {
+          if (value === null || value === undefined) return "";
+          const key = String(value).trim();
+          if (!key) return "";
+          if (!isEn()) return key;
+          return AR_EN_TERMS[key] || key;
+        }
+
+        function trList(raw) {
+          if (raw === null || raw === undefined) return "";
+          const text = String(raw).trim();
+          if (!text) return "";
+          if (!isEn()) return text;
+          return text
+            .split(/[،,]+/)
+            .map(function (part) {
+              return trTerm(part);
+            })
+            .filter(Boolean)
+            .join(", ");
         }
 
         function safeDecodeUri(str) {
@@ -7123,7 +7295,7 @@
             const catBtn = document.createElement("button");
             catBtn.type = "button";
             catBtn.className = "detail-cat-link";
-            catBtn.textContent = film.category;
+            catBtn.textContent = trTerm(film.category);
             catBtn.addEventListener("click", function () {
               navigateTo("category", film.category);
             });
@@ -7134,7 +7306,7 @@
               dot.className = "meta-dot";
               dot.textContent = "·";
               const subSpan = document.createElement("span");
-              subSpan.textContent = film.subcategory;
+              subSpan.textContent = trTerm(film.subcategory);
               kicker.appendChild(dot);
               kicker.appendChild(subSpan);
             }
@@ -7223,7 +7395,7 @@
           if (film.genre) {
             const el = document.createElement("span");
             el.className = "detail-fact detail-fact-muted";
-            el.textContent = film.genre;
+            el.textContent = trList(film.genre);
             factItems.push(el);
           }
 
@@ -7408,7 +7580,7 @@
           }
 
           if (film.genre) {
-            addInfoItem(t("النوع", "Genre"), film.genre);
+            addInfoItem(t("النوع", "Genre"), trList(film.genre));
           }
 
           if (film.production) {
