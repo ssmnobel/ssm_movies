@@ -16,6 +16,12 @@
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" id="metaThemeColor" content="#eef6ff" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=Cairo:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
     <script>
       (function () {
         try {
@@ -124,7 +130,7 @@
           radial-gradient(ellipse 55% 36% at 10% 8%, var(--bg-tint-2), transparent 68%);
         background-attachment: fixed;
         color: var(--text);
-        font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+        font-family: "Cairo", "Segoe UI", Tahoma, Arial, sans-serif;
         -webkit-font-smoothing: antialiased;
         text-rendering: optimizeLegibility;
         overflow-x: clip;
@@ -1062,11 +1068,14 @@
 
       .hero-title {
         margin: 0;
+        max-width: 100%;
         font-size: clamp(26px, 3.4vw, 44px);
         font-weight: 800;
         line-height: 1.18;
         color: #ffffff;
         text-wrap: balance;
+        overflow-wrap: anywhere;
+        word-break: break-word;
         text-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
       }
 
@@ -1080,6 +1089,30 @@
         -webkit-line-clamp: 2;
         -webkit-box-orient: vertical;
         overflow: hidden;
+      }
+
+      h1,
+      h2,
+      h3,
+      .hero-title,
+      .film-detail-title,
+      .section-title,
+      .film-watch-side-title,
+      .trailer-player-title,
+      .detail-card-heading,
+      .brand-name,
+      .logo-text {
+        font-family: "Baloo Bhaijaan 2", "Cairo", "Segoe UI", Tahoma, sans-serif;
+        letter-spacing: 0;
+      }
+
+      body,
+      button,
+      input,
+      select,
+      textarea {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
       }
 
       .hero-meta {
@@ -1411,7 +1444,7 @@
         position: relative;
         display: flex;
         flex-direction: column;
-        justify-content: flex-end;
+        justify-content: space-between;
         aspect-ratio: 16 / 10;
         border-radius: 18px;
         overflow: hidden;
@@ -1420,6 +1453,7 @@
         box-shadow: var(--card-shadow);
         text-align: right;
         padding: 16px 18px;
+        gap: 10px;
         cursor: pointer;
         color: #ffffff;
         font-family: inherit;
@@ -1540,9 +1574,9 @@
       }
 
       .cat-card-icon {
-        position: absolute;
-        top: 12px;
-        right: 14px;
+        position: relative;
+        align-self: flex-start;
+        flex-shrink: 0;
         z-index: 3;
         width: 34px;
         height: 34px;
@@ -1884,6 +1918,31 @@
         overflow: hidden;
       }
 
+      .card-rating-badge {
+        position: absolute;
+        top: 9px;
+        right: 9px;
+        z-index: 4;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 30px;
+        padding: 0 9px;
+        border: 1px solid rgba(255, 255, 255, 0.7);
+        border-radius: 999px;
+        background: rgba(15, 23, 42, 0.84);
+        backdrop-filter: blur(6px);
+        color: #fbbf24;
+        font-size: 12px;
+        font-weight: 800;
+        line-height: 1;
+        font-variant-numeric: tabular-nums;
+        direction: ltr;
+        white-space: nowrap;
+        box-shadow: 0 4px 10px rgba(15, 23, 42, 0.2);
+        pointer-events: none;
+      }
+
       .poster-img {
         width: 100%;
         height: 100%;
@@ -2148,10 +2207,19 @@
       }
 
       .film-detail-top-bar {
+        position: absolute;
+        top: 20px;
+        left: 24px;
+        right: 24px;
+        z-index: 3;
         display: flex;
-        align-items: center;
+        align-items: flex-start;
         gap: 10px;
-        flex-wrap: wrap;
+        pointer-events: none;
+      }
+
+      .film-detail-top-bar > * {
+        pointer-events: auto;
       }
 
       .film-detail-back-primary {
@@ -2266,14 +2334,123 @@
         white-space: pre-line;
       }
 
+      .film-detail-top-left {
+        margin-inline-start: auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .film-detail-rating {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 1px;
+        padding: 0;
+        background: none;
+        border: 0;
+        box-shadow: none;
+        color: #ffffff;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+
+      .film-detail-rating-val {
+        font-size: 25px;
+        font-weight: 800;
+        line-height: 1.05;
+      }
+
+      .film-detail-rating-votes {
+        font-size: 10.5px;
+        font-weight: 600;
+        line-height: 1.4;
+        color: rgba(255, 255, 255, 0.6);
+      }
+
+      .film-detail-stars {
+        display: flex;
+        align-items: center;
+        gap: 2px;
+        margin-top: 3px;
+      }
+
+      .film-star {
+        font-size: 12px;
+        line-height: 1;
+        color: rgba(255, 255, 255, 0.28);
+      }
+
+      .film-star.is-on {
+        color: #ffc63d;
+      }
+
+      .film-detail-fav {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        background: none;
+        border: 0;
+        box-shadow: none;
+        color: #ffffff;
+        appearance: none;
+        cursor: pointer;
+        transition: background-color 0.18s ease, border-color 0.18s ease,
+          color 0.18s ease, transform 0.18s ease;
+      }
+
+      .film-detail-fav:hover {
+        color: #ff9db1;
+      }
+
+      .film-detail-fav.is-fav {
+        color: #ff7d97;
+      }
+
+      .film-detail-watch {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0;
+        padding: 0;
+        background: none;
+        border: 0;
+        box-shadow: none;
+        color: #ffffff;
+        appearance: none;
+        cursor: pointer;
+        font-family: inherit;
+        font-size: 14.5px;
+        font-weight: 800;
+        white-space: nowrap;
+        transition: background-color 0.18s ease, border-color 0.18s ease,
+          color 0.18s ease, transform 0.18s ease;
+      }
+
+      .film-detail-watch:hover {
+        color: #7dd3fc;
+      }
+
+      .film-detail-watch.is-on {
+        color: #7dd3fc;
+      }
+
       .film-detail-facts {
         display: flex;
         align-items: center;
         flex-wrap: wrap;
-        gap: 10px 15px;
-        font-size: 14px;
+        gap: 6px 11px;
+        font-size: 12.8px;
+        line-height: 1.9;
         color: rgba(255, 255, 255, 0.82);
         font-variant-numeric: tabular-nums;
+      }
+
+      .film-detail-facts .meta-dot {
+        font-size: 12px;
       }
 
       .detail-fact {
@@ -2408,6 +2585,40 @@
       }
 
       /* Round Actors Row (صور الممثلين + أبرز الممثلين) */
+      .film-hero-cast {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: 18px;
+        margin-top: 2px;
+      }
+
+      .film-hero-cast .actor-card {
+        flex: 0 0 78px;
+        width: 78px;
+        gap: 7px;
+      }
+
+      .film-hero-cast .actor-avatar {
+        width: 64px;
+        height: 64px;
+        border: 2px solid rgba(255, 255, 255, 0.9);
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42);
+      }
+
+      .film-hero-cast .actor-initials {
+        font-size: 20px;
+        color: #ffffff;
+      }
+
+      .film-hero-cast .actor-name {
+        font-size: 11.5px;
+        font-weight: 700;
+        color: #ffffff;
+        max-width: 78px;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+      }
+
       .actors-row {
         display: flex;
         align-items: flex-start;
@@ -2541,6 +2752,175 @@
         font-size: 18px;
         font-weight: 800;
         color: var(--text-strong);
+      }
+
+      .film-watch-row {
+        max-width: 1560px;
+        margin: 26px auto 0;
+        padding: 0 28px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 22px;
+        align-items: start;
+      }
+
+      .film-watch-trailer {
+        min-width: 0;
+      }
+
+      .film-watch-side {
+        background-color: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 16px 16px 12px;
+        box-shadow: var(--card-shadow);
+        min-width: 0;
+      }
+
+      .film-watch-side-title {
+        margin: 0 0 10px;
+        font-size: 15px;
+        font-weight: 800;
+        color: var(--text-strong);
+      }
+
+      .film-watch-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+        gap: 12px;
+        max-height: 470px;
+        overflow-y: auto;
+        padding: 2px 2px 4px;
+        scrollbar-width: thin;
+      }
+
+      .film-watch-item {
+        appearance: none;
+        border: 0;
+        background: none;
+        font-family: inherit;
+        display: block;
+        padding: 0;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: transform 0.18s ease, box-shadow 0.18s ease;
+      }
+
+      .film-watch-item:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 14px 26px -10px rgba(15, 39, 92, 0.45);
+      }
+
+      .film-watch-thumb {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        aspect-ratio: 2 / 3;
+        border-radius: 12px;
+        overflow: hidden;
+        background-color: var(--border);
+        border: 1px solid var(--border);
+      }
+
+      .film-watch-thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .film-watch-fallback {
+        padding: 6px;
+        font-size: 10.5px;
+        font-weight: 700;
+        line-height: 1.35;
+        color: var(--muted);
+        text-align: center;
+      }
+
+      .film-watch-meta {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 3px;
+        min-width: 0;
+        text-align: right;
+      }
+
+      .film-watch-name {
+        font-size: 13px;
+        font-weight: 700;
+        line-height: 1.35;
+        color: var(--text-strong);
+      }
+
+      .film-watch-sub {
+        font-size: 11.5px;
+        color: var(--muted);
+      }
+
+      @media (max-width: 1000px) {
+        .film-watch-row {
+          grid-template-columns: minmax(0, 1fr);
+          padding: 0 14px;
+          margin-top: 16px;
+          gap: 16px;
+        }
+
+        .film-watch-list {
+          max-height: none;
+        }
+      }
+
+      .film-layout {
+        max-width: 1560px;
+        margin: 26px auto 0;
+        padding: 0 28px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 22px;
+        align-items: start;
+      }
+
+      .film-main,
+      .film-side {
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+        min-width: 0;
+      }
+
+      .film-side .credits-list {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+      }
+
+      .film-story-text {
+        margin: 0;
+        font-size: 15.5px;
+        line-height: 2;
+        color: var(--text);
+        text-align: right;
+      }
+
+      @media (min-width: 1000px) {
+        .film-layout:has(.film-side) {
+          grid-template-columns: minmax(0, 1.95fr) minmax(0, 1fr);
+        }
+
+        .film-side {
+          position: sticky;
+          top: 84px;
+        }
+      }
+
+      @media (max-width: 760px) {
+        .film-layout {
+          padding: 0 14px;
+          margin-top: 16px;
+          gap: 16px;
+        }
       }
 
       .detail-card {
@@ -2880,12 +3260,73 @@
           padding: 12px 14px 16px;
         }
 
+        /* Mobile hero: poster on the right, title/meta beside it */
         .hero-inner {
-          flex-direction: column-reverse;
-          align-items: flex-start;
+          display: grid;
+          grid-template-columns: auto 1fr;
+          grid-template-areas:
+            "poster kicker"
+            "poster title"
+            "meta meta"
+            "syn syn"
+            "act act"
+            "dots dots";
+          align-items: start;
+          column-gap: 14px;
+          row-gap: 8px;
           padding: 22px 18px 24px;
-          gap: 16px;
           min-height: 0;
+        }
+
+        .hero-inner .hero-info {
+          display: contents;
+        }
+
+        .hero-inner .hero-poster-link {
+          grid-area: poster;
+          align-self: start;
+          width: 104px;
+        }
+
+        .hero-inner .hero-kicker {
+          grid-area: kicker;
+          align-self: end;
+        }
+
+        .hero-inner .hero-title {
+          grid-area: title;
+        }
+
+        .hero-inner .hero-meta {
+          grid-area: meta;
+          flex-wrap: nowrap;
+          white-space: nowrap;
+          font-size: clamp(8.6px, 2.75vw, 12.5px);
+          gap: 4px;
+          letter-spacing: -0.1px;
+          margin-top: 2px;
+        }
+
+        /* Blurred trailer behind the mobile hero: motion stays, the player chrome does not read */
+        .hero-trailer-layer {
+          filter: blur(16px);
+          transform: scale(1.16);
+          mix-blend-mode: screen;
+          opacity: 0.62;
+        }
+
+        .hero-inner .hero-synopsis-preview {
+          grid-area: syn;
+          margin-top: 6px;
+        }
+
+        .hero-inner .hero-actions {
+          grid-area: act;
+          margin-top: 8px;
+        }
+
+        .hero-inner .hero-dots {
+          grid-area: dots;
         }
 
         .hero-section.has-trailer .hero-inner {
@@ -2998,10 +3439,10 @@
 
         .header-inner {
           display: grid;
-          grid-template-columns: auto 1fr;
+          grid-template-columns: auto auto auto 1fr;
           align-items: center;
           row-gap: 8px;
-          column-gap: 10px;
+          column-gap: 8px;
           padding: 8px 14px 10px;
         }
 
@@ -3020,12 +3461,29 @@
           display: contents;
         }
 
-        .theme-switch {
+        .lang-toggle {
           grid-column: 2;
           grid-row: 1;
-          justify-self: end;
-          padding: 3px;
-          border-radius: 12px;
+          justify-self: start;
+          width: 38px;
+          height: 38px;
+        }
+
+        .theme-toggle-group {
+          grid-column: 3;
+          grid-row: 1;
+          justify-self: start;
+          gap: 4px;
+        }
+
+        .theme-toggle {
+          width: 38px;
+          height: 38px;
+        }
+
+        .theme-toggle svg {
+          width: 36px;
+          height: 36px;
         }
 
         .theme-btn {
@@ -3138,9 +3596,16 @@
           gap: 6px;
         }
 
+        .hero-info {
+          max-width: 100%;
+        }
+
         .hero-title {
+          max-width: 100%;
           font-size: clamp(21px, 6vw, 27px);
           line-height: 1.24;
+          overflow-wrap: anywhere;
+          word-break: break-word;
         }
 
         .hero-synopsis-preview {
@@ -3279,8 +3744,6 @@
         }
 
         .cat-card-icon {
-          top: 9px;
-          right: 10px;
           width: 28px;
           height: 28px;
           border-radius: 8px;
@@ -3562,6 +4025,107 @@
           animation: none !important;
         }
       }
+
+      /* Language Toggle (globe button) */
+      .lang-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        padding: 0;
+        border-radius: 50%;
+        border: 1px solid var(--border);
+        background-color: var(--bg-subtle);
+        color: var(--text-strong);
+        font-family: inherit;
+        font-size: 12.5px;
+        font-weight: 800;
+        cursor: pointer;
+        flex-shrink: 0;
+        transition: background-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
+      }
+
+      .lang-toggle:hover {
+        background-color: var(--card);
+        color: var(--primary);
+        box-shadow: 0 2px 8px rgba(15, 39, 92, 0.12);
+      }
+
+      .lang-toggle svg {
+        width: 20px;
+        height: 20px;
+        flex-shrink: 0;
+        transition: transform 420ms ease;
+      }
+
+      .lang-toggle:hover svg {
+        transform: rotate(18deg);
+      }
+
+      .lang-toggle:focus-visible {
+        outline: 2px solid var(--primary);
+        outline-offset: 2px;
+      }
+
+      .theme-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 46px;
+        height: 46px;
+        padding: 0;
+        border-radius: 50%;
+        border: none;
+        background: transparent;
+        color: var(--primary);
+        cursor: pointer;
+        flex-shrink: 0;
+        transition: transform 160ms ease, box-shadow 160ms ease, opacity 160ms ease;
+      }
+
+      .theme-toggle:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 3px 10px rgba(15, 39, 92, 0.16);
+      }
+
+      .theme-toggle:focus-visible {
+        outline: 2px solid var(--primary);
+        outline-offset: 2px;
+      }
+
+      .theme-toggle-group {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        flex-shrink: 0;
+      }
+
+      .theme-toggle svg {
+        width: 44px;
+        height: 44px;
+        display: block;
+      }
+
+      .theme-toggle[aria-pressed="false"] {
+        opacity: 0.55;
+      }
+
+      .theme-toggle[aria-pressed="true"] {
+        opacity: 1;
+        box-shadow: 0 0 0 2.5px var(--primary), 0 2px 8px rgba(15, 39, 92, 0.18);
+      }
+
+      .theme-toggle.is-spinning svg {
+        animation: themeIconSpin 520ms cubic-bezier(0.34, 1.4, 0.64, 1);
+      }
+
+      @keyframes themeIconSpin {
+        0% { transform: rotate(0deg) scale(1); }
+        45% { transform: rotate(180deg) scale(0.55); }
+        100% { transform: rotate(360deg) scale(1); }
+      }
+
     </style>
   </head>
   <body>
@@ -3703,7 +4267,7 @@
           <h1 class="sr-only">SSM Movies</h1>
           <img
             class="brand-logo-img"
-            src="/assets/aistudio/ssm-movies-logo_ec06d758.png"
+            src="assets/aistudio/ssm-movies-logo_ec06d758.png"
             alt="SSM Movies"
           />
         </button>
@@ -3789,52 +4353,60 @@
             </button>
           </div>
 
-          <div class="theme-switch" role="group" aria-label="اختيار الثيم">
+          <button
+            type="button"
+            class="lang-toggle"
+            id="langToggleBtn"
+            aria-label="تغيير اللغة"
+            title="تغيير اللغة"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M3 12h18" />
+              <path d="M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9Z" />
+            </svg>
+          </button>
+
+          <div class="theme-toggle-group" role="group" aria-label="اختيار الثيم">
             <button
               type="button"
-              class="theme-btn"
+              class="theme-toggle"
               id="themeBoysBtn"
-              data-theme-choice="boys"
               aria-pressed="true"
               title="ثيم الأولاد"
+              aria-label="ثيم الأولاد"
             >
-              <svg
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2.2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z" />
+                            <svg viewBox="0 0 48 48" aria-hidden="true">
+                <circle cx="24" cy="24" r="23" fill="#DCE9FF" />
+                <circle cx="24" cy="26" r="12.5" fill="#F3C79C" />
+                <path d="M11.5 25.5c0-7.5 5-12.5 12.5-12.5s12.5 5 12.5 12.5c0-2.6-1-4.6-2.6-5.9-2 1.4-5.3 2.2-9.9 2.2-3.4 0-6.6-.6-8.9-1.8-2.3 1.3-3.6 3.2-3.6 5.5Z" fill="#3B2C26" />
+                <circle cx="19.4" cy="26.5" r="1.7" fill="#2A211D" />
+                <circle cx="28.6" cy="26.5" r="1.7" fill="#2A211D" />
+                <path d="M20 32c1.9 1.8 6.1 1.8 8 0" stroke="#B96A47" stroke-width="1.8" fill="none" stroke-linecap="round" />
+                <circle cx="15.5" cy="30" r="1.9" fill="#F0A98E" opacity="0.65" />
+                <circle cx="32.5" cy="30" r="1.9" fill="#F0A98E" opacity="0.65" />
               </svg>
-              <span>أولاد</span>
             </button>
             <button
               type="button"
-              class="theme-btn"
+              class="theme-toggle"
               id="themeGirlsBtn"
-              data-theme-choice="girls"
               aria-pressed="false"
               title="ثيم البنات"
+              aria-label="ثيم البنات"
             >
-              <svg
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2.2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z" />
+                            <svg viewBox="0 0 48 48" aria-hidden="true">
+                <circle cx="24" cy="24" r="23" fill="#FFE2EF" />
+                <path d="M11 30c0-9 5.5-15.5 13-15.5S37 21 37 30c0 4.5-2 8-5 10V27c0-4.6-3.2-7.5-8-7.5S16 22.4 16 27v13c-3-2-5-5.5-5-10Z" fill="#5A3524" />
+                <circle cx="24" cy="26.5" r="10.5" fill="#F7CDA6" />
+                <path d="M13.6 25.5c1.4-6 5.3-9.5 10.4-9.5s9 3.5 10.4 9.5c-1.6-2.2-4.6-3.4-8.2-3.4h-4.4c-3.6 0-6.6 1.2-8.2 3.4Z" fill="#5A3524" />
+                <circle cx="20.2" cy="26.8" r="1.6" fill="#2A211D" />
+                <circle cx="27.8" cy="26.8" r="1.6" fill="#2A211D" />
+                <path d="M21 32c1.6 1.6 4.4 1.6 6 0" stroke="#C2704C" stroke-width="1.7" fill="none" stroke-linecap="round" />
+                <circle cx="16.6" cy="29.8" r="1.7" fill="#F29BB4" opacity="0.7" />
+                <circle cx="31.4" cy="29.8" r="1.7" fill="#F29BB4" opacity="0.7" />
+                <path d="M32.5 12.5c1.6-1.4 3.4-1.2 4 .4.6 1.6-.6 3-2.4 3.2-1.8.2-3-.9-3-2.2 0-.6.6-1 1.4-1.4Z" fill="#FF5C9B" />
               </svg>
-              <span>بنات</span>
             </button>
           </div>
         </div>
@@ -3890,9 +4462,10 @@
 
         // JSONP endpoint (Google Sheets Visualization API):
         // Paste your live Google Sheets gviz/tq?tqx=responseHandler:handleData URL here.
-        const JSONP_URL = "";
-        const LOCAL_JSONP_URL = "/catalog-jsonp.js";
+        const JSONP_URL = "https://docs.google.com/spreadsheets/d/1R7XHGusQDLB_DMnFqvErkrDBlnBcIP0nZjbceCejzEQ/gviz/tq?tqx=responseHandler:handleData&sheet=Movies";
+        const LOCAL_JSONP_URL = "catalog-jsonp.js";
         const FAV_STORAGE_KEY = "ssm_movies_favorites_v1";
+        const WATCH_STORAGE_KEY = "ssm_movies_watchlist_v1";
         const THEME_STORAGE_KEY = "ssm_movies_theme_v1";
 
         const STUDIO_CATEGORIES = [
@@ -3910,7 +4483,7 @@
           "ديزني": {
             accent: "#2563eb",
             gradient: "linear-gradient(135deg, #2563eb 0%, #1e3a8a 100%)",
-            art: "/src/assets/images/cat_disney_magic_1798686970776.jpg",
+            art: "src/assets/images/cat_disney_magic_1798686970776.jpg",
             tagline: "قلعة السحر والأميرات والحكايات الخالدة",
             icon: [
               "M3 21h18",
@@ -3923,7 +4496,7 @@
           "بيكسار": {
             accent: "#f59e0b",
             gradient: "linear-gradient(135deg, #d97706 0%, #4338ca 100%)",
-            art: "/src/assets/images/cat_pixar_wonder_1798686971694.jpg",
+            art: "src/assets/images/cat_pixar_wonder_1798686971694.jpg",
             tagline: "مغامرات مليئة بالخيال والضحك والمشاعر",
             icon: [
               "M12 2a7 7 0 0 0-7 7c0 3.2 2 5.4 3.5 7 .6.6 1 1.5 1 2.4V19h5v-.6c0-.9.4-1.8 1-2.4C17 14.4 19 12.2 19 9a7 7 0 0 0-7-7Z",
@@ -3933,7 +4506,7 @@
           "دريم ووركس": {
             accent: "#0284c7",
             gradient: "linear-gradient(135deg, #0284c7 0%, #1e3a8a 100%)",
-            art: "/src/assets/images/cat_dreamworks_moon_1798686971935.jpg",
+            art: "src/assets/images/cat_dreamworks_moon_1798686971935.jpg",
             tagline: "تنانين وأبطال ومرح فوق السحاب",
             icon: ["M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"],
           },
@@ -3949,7 +4522,7 @@
           "أنيمي ومانجا": {
             accent: "#e11d48",
             gradient: "linear-gradient(135deg, #db2777 0%, #4f46e5 100%)",
-            art: "/src/assets/images/cat_anime_ghibli_1798686972375.jpg",
+            art: "src/assets/images/cat_anime_ghibli_1798686972375.jpg",
             tagline: "روائع استوديو جيبلي والأنيمي المدبلج",
             icon: [
               "M12 3l2.5 5.2L20 9l-4 3.9.9 5.6L12 15.8 7.1 18.5 8 12.9 4 9l5.5-.8L12 3Z",
@@ -3958,7 +4531,7 @@
           "سلاسل ودمى": {
             accent: "#c026d3",
             gradient: "linear-gradient(135deg, #ec4899 0%, #7e22ce 100%)",
-            art: "/src/assets/images/cat_series_dolls_1798686974551.jpg",
+            art: "src/assets/images/cat_series_dolls_1798686974551.jpg",
             tagline: "عالم باربي ومغامرات أستريكس المحبوبة",
             icon: ["M2 9l4 10h12l4-10-5 4-5-7-5 7-5-4Z"],
           },
@@ -3975,7 +4548,7 @@
           "عربي وإقليمي": {
             accent: "#059669",
             gradient: "linear-gradient(135deg, #10b981 0%, #0369a1 100%)",
-            art: "/src/assets/images/cat_arabic_tales_1798686973577.jpg",
+            art: "src/assets/images/cat_arabic_tales_1798686973577.jpg",
             tagline: "حكايات عربية وكارتون أصيل مدبلج",
             icon: [
               "M12 2l3 6 6 1-4.5 4.2L17.8 20 12 16.8 6.2 20l1.3-6.8L3 9l6-1 3-6Z",
@@ -4170,6 +4743,7 @@
         const megaBackdrop = document.getElementById("megaBackdrop");
         const themeBoysBtn = document.getElementById("themeBoysBtn");
         const themeGirlsBtn = document.getElementById("themeGirlsBtn");
+
         const metaThemeColor = document.getElementById("metaThemeColor");
         const surpriseModal = document.getElementById("surpriseModal");
         const surpriseCard = document.getElementById("surpriseCard");
@@ -4188,6 +4762,7 @@
         let spotlightIndex = 0;
         let heroTrailerMuted = true;
         let favorites = loadFavorites();
+        let watchlist = loadWatchlist();
         let currentTheme =
           document.documentElement.getAttribute("data-theme") === "girls"
             ? "girls"
@@ -4217,8 +4792,12 @@
           const safe = themeName === "girls" ? "girls" : "boys";
           currentTheme = safe;
           document.documentElement.setAttribute("data-theme", safe);
-          themeBoysBtn.setAttribute("aria-pressed", safe === "boys" ? "true" : "false");
-          themeGirlsBtn.setAttribute("aria-pressed", safe === "girls" ? "true" : "false");
+          if (themeBoysBtn) {
+            themeBoysBtn.setAttribute("aria-pressed", safe === "boys" ? "true" : "false");
+          }
+          if (themeGirlsBtn) {
+            themeGirlsBtn.setAttribute("aria-pressed", safe === "girls" ? "true" : "false");
+          }
           if (metaThemeColor) {
             metaThemeColor.setAttribute("content", safe === "girls" ? "#fff1f6" : "#eef6ff");
           }
@@ -4227,13 +4806,141 @@
           } catch (_) {}
         }
 
-        themeBoysBtn.addEventListener("click", function () {
-          applyTheme("boys");
-        });
-        themeGirlsBtn.addEventListener("click", function () {
-          applyTheme("girls");
-        });
+        function spinThemeBtn(btn) {
+          if (!btn) return;
+          btn.classList.remove("is-spinning");
+          void btn.offsetWidth;
+          btn.classList.add("is-spinning");
+          window.setTimeout(function () {
+            btn.classList.remove("is-spinning");
+          }, 560);
+        }
+
+        if (themeBoysBtn) {
+          themeBoysBtn.addEventListener("click", function () {
+            if (currentTheme === "boys") return;
+            applyTheme("boys");
+            spinThemeBtn(themeBoysBtn);
+          });
+        }
+        if (themeGirlsBtn) {
+          themeGirlsBtn.addEventListener("click", function () {
+            if (currentTheme === "girls") return;
+            applyTheme("girls");
+            spinThemeBtn(themeGirlsBtn);
+          });
+        }
         applyTheme(currentTheme);
+
+        // =========================================================
+        // Language Switch (عربي / English) with localStorage persistence
+        // =========================================================
+        const LANG_STORAGE_KEY = "ssm_movies_lang_v1";
+        const langToggleBtn = document.getElementById("langToggleBtn");
+        let currentLang = "ar";
+        try {
+          const savedLang = localStorage.getItem(LANG_STORAGE_KEY);
+          if (savedLang === "en") currentLang = "en";
+        } catch (_) {}
+
+        function isEn() {
+          return currentLang === "en";
+        }
+
+        function t(ar, en) {
+          return isEn() ? en : ar;
+        }
+
+        function applyChromeLang() {
+          const homeBtn = document.querySelector('.nav-link[data-nav="home"]');
+          if (homeBtn) homeBtn.textContent = t("الرئيسية", "Home");
+          const catSpan = document.querySelector("#megaMenuTrigger > span");
+          if (catSpan) catSpan.textContent = t("التصنيفات", "Categories");
+          const newBtn = document.querySelector('.nav-link[data-nav="new"]');
+          if (newBtn) newBtn.textContent = t("أحدث الإضافات", "New");
+          const favSpan = document.querySelector('.nav-link[data-nav="favorites"] > span');
+          if (favSpan) favSpan.textContent = t("المفضلة", "Favorites");
+          const searchInput = document.getElementById("searchInput");
+          if (searchInput) {
+            searchInput.setAttribute(
+              "placeholder",
+              t("ابحث عن فيلم أو تصنيف…", "Search films or genres…")
+            );
+          }
+          if (langToggleBtn) {
+            langToggleBtn.setAttribute(
+              "aria-label",
+              isEn() ? "Change language to Arabic" : "تغيير اللغة إلى الإنجليزية"
+            );
+            langToggleBtn.title = isEn()
+              ? "Change language to Arabic"
+              : "تغيير اللغة إلى الإنجليزية";
+          }
+        }
+
+        function applyLang(langName, skipRender) {
+          currentLang = langName === "en" ? "en" : "ar";
+          document.documentElement.setAttribute(
+            "lang",
+            isEn() ? "en" : "ar"
+          );
+          document.documentElement.setAttribute("dir", isEn() ? "ltr" : "rtl");
+          try {
+            localStorage.setItem(LANG_STORAGE_KEY, currentLang);
+          } catch (_) {}
+          applyChromeLang();
+          if (!skipRender && typeof renderApp === "function") {
+            renderApp();
+          }
+        }
+
+        if (langToggleBtn) {
+          langToggleBtn.addEventListener("click", function () {
+            applyLang(isEn() ? "ar" : "en");
+          });
+        }
+        applyLang(currentLang, true);
+
+        // =========================================================
+        // Private usage counter (Apps Script endpoint, silent beacon)
+        // Nothing is shown on the page: the numbers are read privately.
+        // =========================================================
+        const COUNTER_ENDPOINT =
+          "https://script.google.com/macros/s/AKfycbwGKxBTs9ukHj5mgPlCXSlk2qAB6iOpDrKu0EvN_7Yv07hPqBAsZVtmaMldILhveafoCg/exec";
+
+        function counterVisitorId() {
+          try {
+            let v = localStorage.getItem("ssm_vid");
+            if (!v) {
+              v =
+                "v" +
+                Date.now().toString(36) +
+                Math.random().toString(36).slice(2, 10);
+              localStorage.setItem("ssm_vid", v);
+            }
+            return v;
+          } catch (_) {
+            return "";
+          }
+        }
+
+        function pingCounter(kind, filmName) {
+          try {
+            let url =
+              COUNTER_ENDPOINT +
+              "?e=" + encodeURIComponent(kind || "visit") +
+              "&t=" + Date.now() +
+              "&v=" + encodeURIComponent(counterVisitorId());
+            if (filmName) {
+              url += "&f=" + encodeURIComponent(filmName);
+            }
+            var px = new Image();
+            px.referrerPolicy = "no-referrer";
+            px.src = url;
+          } catch (_) {}
+        }
+
+        pingCounter("visit");
 
         // =========================================================
         // Favorites (localStorage)
@@ -4261,6 +4968,34 @@
         function updateFavNavCount() {
           favNavCount.textContent =
             favorites.size > 0 ? "(" + favorites.size + ")" : "";
+        }
+
+        function loadWatchlist() {
+          try {
+            const raw = localStorage.getItem(WATCH_STORAGE_KEY);
+            const arr = raw ? JSON.parse(raw) : [];
+            return new Set(Array.isArray(arr) ? arr : []);
+          } catch (_) {
+            return new Set();
+          }
+        }
+
+        function saveWatchlist() {
+          try {
+            localStorage.setItem(
+              WATCH_STORAGE_KEY,
+              JSON.stringify(Array.from(watchlist))
+            );
+          } catch (_) {}
+        }
+
+        function toggleWatch(film) {
+          if (watchlist.has(film.id)) {
+            watchlist.delete(film.id);
+          } else {
+            watchlist.add(film.id);
+          }
+          saveWatchlist();
         }
 
         function toggleFavorite(film) {
@@ -4442,8 +5177,14 @@
           if (!raw) return "";
           const trimmed = raw.trim();
           if (!trimmed) return "";
-          if (/^\d+$/.test(trimmed)) return trimmed + " دقيقة";
-          return trimmed;
+          const mins = /^\d+$/.test(trimmed) ? Number(trimmed) : null;
+          if (mins === null) return trimmed;
+          if (mins < 60) return mins + " دقيقة";
+          const h = Math.floor(mins / 60);
+          const m = mins % 60;
+          const hourWord = h === 1 ? "ساعة" : h === 2 ? "ساعتين" : h + " ساعات";
+          if (m === 0) return hourWord;
+          return hourWord + " و" + m + " دقيقة";
         }
 
         function splitArabicList(raw, keepEmpty) {
@@ -4479,6 +5220,102 @@
             return num.toLocaleString("en-US") + " صوت";
           }
           return trimmed;
+        }
+
+        function runtimeLabel(film) {
+          if (!film) return "";
+          if (!isEn()) return film.runtime || "";
+          const raw = String(film.runtimeRaw || "").trim();
+          if (!/^\d+$/.test(raw)) return film.runtime || "";
+          const total = Number(raw);
+          const h = Math.floor(total / 60);
+          const m = total % 60;
+          if (h === 0) return m + "m";
+          return m === 0 ? h + "h" : h + "h " + m + "m";
+        }
+
+        function votesLabel(film) {
+          if (!film) return "";
+          if (!isEn()) return film.voteCount || "";
+          const raw = String(film.voteCountRaw || "").replace(/,/g, "").trim();
+          const n = Number(raw);
+          if (!Number.isFinite(n) || n <= 0) return film.voteCount || "";
+          return n.toLocaleString("en-US") + (n === 1 ? " vote" : " votes");
+        }
+
+        const AR_EN_TERMS = {
+  "ديزني": "Disney",
+  "استوديوهات أخرى": "Other studios",
+  "مغامرات": "Adventure",
+  "دريم ووركس": "DreamWorks",
+  "بيكسار": "Pixar",
+  "عائلي": "Family",
+  "كوميدي": "Comedy",
+  "سلاسل ودمى": "Series & toys",
+  "أنيمي ومانجا": "Anime & manga",
+  "أنيمي": "Anime",
+  "تعليمي": "Educational",
+  "كلاسيكي": "Classic",
+  "أبطال خارقين": "Superheroes",
+  "عائلي حي": "Live-action family",
+  "خيال علمي": "Sci-fi",
+  "أكشن": "Action",
+  "موسيقي": "Musical",
+  "تاريخي": "Historical",
+  "عربي وإقليمي": "Arabic & regional",
+  "ديني": "Religious",
+  "رعب": "Horror",
+  "رياضي": "Sports",
+  "دراما": "Drama",
+  "خيال": "Fantasy",
+  "رومانسي": "Romance",
+  "غموض": "Mystery",
+  "الحديثة": "Modern",
+  "كلاسيكيات": "Classics",
+  "باربي": "Barbie",
+  "إلومينيشن": "Illumination",
+  "وارنر": "Warner",
+  "جيبلي": "Ghibli",
+  "سوني": "Sony",
+  "شونين": "Shonen",
+  "بلو سكاي": "Blue Sky",
+  "كلاسيكي أدبي": "Literary classics",
+  "نيكلوديون": "Nickelodeon",
+  "نتفليكس": "Netflix",
+  "أستريكس": "Asterix",
+  "عربي": "Arabic",
+  "أسطوري": "Mythical",
+  "مدبلج": "Dubbed",
+  "أفلام قصيرة": "Short films",
+  "شرقي": "Oriental",
+  "تركي": "Turkish",
+  "أفلام": "Films",
+  "فيلم تلفزيوني": "TV movie",
+  "حربي": "War",
+  "جريمة": "Crime",
+  "وثائقي": "Documentary",
+  "مغامرة": "Adventure"
+};
+        function trTerm(value) {
+          if (value === null || value === undefined) return "";
+          const key = String(value).trim();
+          if (!key) return "";
+          if (!isEn()) return key;
+          return AR_EN_TERMS[key] || key;
+        }
+
+        function trList(raw) {
+          if (raw === null || raw === undefined) return "";
+          const text = String(raw).trim();
+          if (!text) return "";
+          if (!isEn()) return text;
+          return text
+            .split(/[،,]+/)
+            .map(function (part) {
+              return trTerm(part);
+            })
+            .filter(Boolean)
+            .join(", ");
         }
 
         function safeDecodeUri(str) {
@@ -4553,6 +5390,11 @@
             return "voteCount";
           if (norm === "التصنيف العمري" || /التصنيف العمري|تصنيف عمري|الفئة العمرية|age rating|certification|mpaa/.test(norm))
             return "ageRating";
+          if (
+            /english|انجليزي|انجليزى/.test(norm) &&
+            /وصف|قصص|قصه|قصة|synopsis|overview|plot|description|story/.test(norm)
+          )
+            return "synopsisEn";
           if (norm === "وصف القصص" || /وصف القصص|وصف القصة|القصة|وصف|synopsis|overview|plot|description/.test(norm))
             return "synopsis";
           if (norm === "التقييم" || /^تقييم$|rating|score|imdb|tmdb/.test(norm))
@@ -4579,6 +5421,7 @@
             runtime: -1,
             genre: -1,
             synopsis: -1,
+            synopsisEn: -1,
             rating: -1,
             voteCount: -1,
             director: -1,
@@ -4968,6 +5811,17 @@
           const posterBox = document.createElement("div");
           posterBox.className = "poster-box";
 
+          const ratingText = String(film.rating || "").trim();
+          let ratingBadge = null;
+          if (ratingText) {
+            ratingBadge = document.createElement("span");
+            ratingBadge.className = "card-rating-badge";
+            ratingBadge.setAttribute("aria-label", "التقييم " + ratingText);
+            ratingBadge.title = "تقييم الفيلم";
+            ratingBadge.textContent = "★ " + ratingText;
+            posterBox.appendChild(ratingBadge);
+          }
+
           if (film.posterUrl) {
             const img = document.createElement("img");
             img.className = "poster-img";
@@ -4980,6 +5834,7 @@
               "error",
               function () {
                 posterBox.replaceChildren(createPlaceholderTile(film.name));
+                if (ratingBadge) posterBox.appendChild(ratingBadge);
                 posterBox.appendChild(favBtn);
               },
               { once: true }
@@ -5477,7 +6332,7 @@
           if (film.rating) parts.push({ t: "★ " + film.rating, ltr: true });
           if (film.yearText || film.year)
             parts.push({ t: film.yearText || String(film.year), ltr: false });
-          if (film.runtime) parts.push({ t: film.runtime, ltr: false });
+          if (runtimeLabel(film)) parts.push({ t: runtimeLabel(film), ltr: false });
           if (film.ageRating) parts.push({ t: film.ageRating, ltr: false });
           if (film.quality) parts.push({ t: film.quality, ltr: false });
           if (film.sizeText) parts.push({ t: film.sizeText, ltr: true });
@@ -5592,7 +6447,9 @@
               }
             });
             actions.appendChild(soundBtn);
+          }
 
+          if (film.trailerId) {
             const fullTrailerBtn = document.createElement("button");
             fullTrailerBtn.type = "button";
             fullTrailerBtn.className = "btn-hero-glass";
@@ -5647,10 +6504,12 @@
           if (film.synopsis) {
             const synPreview = document.createElement("p");
             synPreview.className = "hero-synopsis-preview";
-            synPreview.textContent = film.synopsis;
+            synPreview.textContent =
+              isEn() && film.synopsisEn ? film.synopsisEn : film.synopsis;
             info.appendChild(synPreview);
           }
           info.appendChild(actions);
+
 
           if (spotlightFilms.length > 1) {
             const dots = document.createElement("div");
@@ -6298,7 +7157,7 @@
 
           const hero = document.createElement("section");
           hero.className = "film-detail-hero";
-          hero.setAttribute("aria-label", "تفاصيل الفيلم");
+          hero.setAttribute("aria-label", t("تفاصيل الفيلم", "Film details"));
 
           // Banner uses صورة الغلاف الخلفي when available
           const backdrop = document.createElement("div");
@@ -6328,17 +7187,126 @@
           const topBar = document.createElement("div");
           topBar.className = "film-detail-top-bar";
 
-          const backHomeBtn = document.createElement("button");
-          backHomeBtn.type = "button";
-          backHomeBtn.className = "film-detail-back-primary";
-          backHomeBtn.appendChild(createSvg(["m9 18 6-6-6-6"], "", 16, 16));
-          const backHomeLbl = document.createElement("span");
-          backHomeLbl.textContent = "العودة إلى الرئيسية";
-          backHomeBtn.appendChild(backHomeLbl);
-          backHomeBtn.addEventListener("click", function () {
-            navigateTo("home");
+          const topLeft = document.createElement("div");
+          topLeft.className = "film-detail-top-left";
+
+          if (film.rating) {
+            const ratingCard = document.createElement("div");
+            ratingCard.className = "film-detail-rating";
+
+            const rVal = document.createElement("span");
+            rVal.className = "film-detail-rating-val ltr-val";
+            rVal.textContent = film.rating;
+            ratingCard.appendChild(rVal);
+
+            if (film.voteCount) {
+              const rVotes = document.createElement("span");
+              rVotes.className = "film-detail-rating-votes";
+              rVotes.textContent = "(" + votesLabel(film) + ")";
+              ratingCard.appendChild(rVotes);
+            }
+
+            const numRating = parseFloat(String(film.rating).replace(",", "."));
+            if (!isNaN(numRating)) {
+              const stars = document.createElement("div");
+              stars.className = "film-detail-stars";
+              stars.setAttribute("aria-hidden", "true");
+              const filled = Math.max(0, Math.min(5, Math.round(numRating / 2)));
+              for (let i = 1; i <= 5; i++) {
+                const st = document.createElement("span");
+                st.className = i <= filled ? "film-star is-on" : "film-star";
+                st.textContent = "★";
+                stars.appendChild(st);
+              }
+              ratingCard.appendChild(stars);
+            }
+
+            topLeft.appendChild(ratingCard);
+          }
+
+          const topFavBtn = document.createElement("button");
+          topFavBtn.type = "button";
+          const topIsFav = favorites.has(film.id);
+          topFavBtn.className = topIsFav
+            ? "film-detail-fav is-fav"
+            : "film-detail-fav";
+          topFavBtn.setAttribute("aria-pressed", topIsFav ? "true" : "false");
+          topFavBtn.setAttribute("aria-label", t("المفضلة", "Favourite"));
+          topFavBtn.title = t("المفضلة", "Favourite");
+          topFavBtn.appendChild(
+            createSvg(
+              [
+                "M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .8-4.5 2-1.5-1.2-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7 7-7Z",
+              ],
+              "",
+              30,
+              30,
+              topIsFav
+            )
+          );
+          topFavBtn.addEventListener("click", function () {
+            toggleFavorite(film);
+            const nowFav = favorites.has(film.id);
+            topFavBtn.classList.toggle("is-fav", nowFav);
+            topFavBtn.setAttribute("aria-pressed", nowFav ? "true" : "false");
+            topFavBtn.replaceChildren(
+              createSvg(
+                [
+                  "M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .8-4.5 2-1.5-1.2-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7 7-7Z",
+                ],
+                "",
+                30,
+                30,
+                nowFav
+              )
+            );
           });
-          topBar.appendChild(backHomeBtn);
+
+
+          topLeft.appendChild(topFavBtn);
+
+          const topWatchBtn = document.createElement("button");
+          topWatchBtn.type = "button";
+          const topInWatch = watchlist.has(film.id);
+          topWatchBtn.className = topInWatch
+            ? "film-detail-watch is-on"
+            : "film-detail-watch";
+          topWatchBtn.setAttribute("aria-pressed", topInWatch ? "true" : "false");
+
+          function paintWatchBtn(active) {
+            topWatchBtn.replaceChildren();
+            topWatchBtn.appendChild(
+              createSvg(
+                [
+                  "M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1Z",
+                ],
+                "",
+                30,
+                30,
+                active
+              )
+            );
+            topWatchBtn.setAttribute(
+              "aria-label",
+              active ? t("في قائمة المشاهدة", "In watchlist") : t("أضف للمشاهدة", "Add to watchlist")
+            );
+            topWatchBtn.title = active
+              ? t("في قائمة المشاهدة", "In watchlist")
+              : t("أضف للمشاهدة", "Add to watchlist");
+          }
+          paintWatchBtn(topInWatch);
+
+          topWatchBtn.addEventListener("click", function () {
+            toggleWatch(film);
+            const nowIn = watchlist.has(film.id);
+            topWatchBtn.classList.toggle("is-on", nowIn);
+            topWatchBtn.setAttribute("aria-pressed", nowIn ? "true" : "false");
+            paintWatchBtn(nowIn);
+          });
+          topLeft.appendChild(topWatchBtn);
+          if (topLeft.childElementCount > 0) {
+            topBar.appendChild(topLeft);
+          }
 
           if (
             previousPageContext &&
@@ -6349,7 +7317,7 @@
             const backCatBtn = document.createElement("button");
             backCatBtn.type = "button";
             backCatBtn.className = "back-home-btn";
-            backCatBtn.textContent = "العودة إلى " + prevCat;
+            backCatBtn.textContent = t("العودة إلى ", "Back to ") + prevCat;
             backCatBtn.addEventListener("click", function () {
               navigateTo("category", prevCat);
             });
@@ -6383,15 +7351,21 @@
           const info = document.createElement("div");
           info.className = "film-detail-info";
 
+          let factsRowRef = null;
+          let synopsisElRef = null;
+          let heroCastRef = null;
+          let kickerRef = null;
+
           // Category / Collection Kicker
           if (film.category) {
             const kicker = document.createElement("div");
             kicker.className = "film-detail-kicker";
+            kickerRef = kicker;
 
             const catBtn = document.createElement("button");
             catBtn.type = "button";
             catBtn.className = "detail-cat-link";
-            catBtn.textContent = film.category;
+            catBtn.textContent = trTerm(film.category);
             catBtn.addEventListener("click", function () {
               navigateTo("category", film.category);
             });
@@ -6402,7 +7376,7 @@
               dot.className = "meta-dot";
               dot.textContent = "·";
               const subSpan = document.createElement("span");
-              subSpan.textContent = film.subcategory;
+              subSpan.textContent = trTerm(film.subcategory);
               kicker.appendChild(dot);
               kicker.appendChild(subSpan);
             }
@@ -6432,10 +7406,13 @@
           info.appendChild(title);
 
           // وصف القصص directly under the title (hidden if empty)
-          if (film.synopsis) {
+          const synopsisText =
+            isEn() && film.synopsisEn ? film.synopsisEn : film.synopsis;
+          if (synopsisText) {
             const synopsisEl = document.createElement("p");
             synopsisEl.className = "detail-hero-synopsis";
-            synopsisEl.textContent = film.synopsis;
+            synopsisEl.textContent = synopsisText;
+            synopsisElRef = synopsisEl;
             info.appendChild(synopsisEl);
           }
 
@@ -6478,9 +7455,38 @@
             factItems.push(el);
           }
 
+          if (runtimeLabel(film)) {
+            const el = document.createElement("span");
+            el.className = "detail-fact detail-fact-muted";
+            el.textContent = runtimeLabel(film);
+            factItems.push(el);
+          }
+
+          if (film.genre) {
+            const el = document.createElement("span");
+            el.className = "detail-fact detail-fact-muted";
+            el.textContent = trList(film.genre);
+            factItems.push(el);
+          }
+
+          if (film.production) {
+            const el = document.createElement("span");
+            el.className = "detail-fact detail-fact-muted";
+            el.textContent = film.production;
+            factItems.push(el);
+          }
+
+          if (film.director) {
+            const el = document.createElement("span");
+            el.className = "detail-fact detail-fact-muted";
+            el.textContent = t("إخراج ", "Dir. ") + film.director;
+            factItems.push(el);
+          }
+
           if (factItems.length > 0) {
             const factsRow = document.createElement("div");
             factsRow.className = "film-detail-facts";
+            factsRowRef = factsRow;
             factItems.forEach(function (item, idx) {
               if (idx > 0) {
                 const dot = document.createElement("span");
@@ -6502,13 +7508,16 @@
             const dlBtn = document.createElement("a");
             dlBtn.className = "btn-download-lg";
             dlBtn.href = film.downloadUrl;
+            dlBtn.addEventListener("click", function () {
+              pingCounter("download", film.name);
+            });
             dlBtn.target = "_blank";
             dlBtn.rel = "noopener noreferrer";
             dlBtn.appendChild(
               createSvg(["M12 4v12", "m7 11 5 5 5-5", "M5 20h14"], "", 20, 20)
             );
             const dlText = document.createElement("span");
-            dlText.textContent = "تحميل الفيلم";
+            dlText.textContent = t("تحميل الفيلم", "Download");
             dlBtn.appendChild(dlText);
             if (film.sizeText) {
               const sz = document.createElement("span");
@@ -6520,85 +7529,13 @@
           }
 
           let trailerCardRef = null;
-          if (film.trailerId) {
-            const jumpTrailerBtn = document.createElement("button");
-            jumpTrailerBtn.type = "button";
-            jumpTrailerBtn.className = "btn-play-plain";
-            jumpTrailerBtn.appendChild(
-              createSvg(["m6 4 14 8-14 8V4Z"], "", 18, 18, true)
-            );
-            const playLbl = document.createElement("span");
-            playLbl.textContent = "شاهد الإعلان";
-            jumpTrailerBtn.appendChild(playLbl);
-            jumpTrailerBtn.addEventListener("click", function () {
-              if (trailerCardRef) {
-                trailerCardRef.scrollIntoView({ behavior: "smooth", block: "center" });
-              }
-            });
-            actions.appendChild(jumpTrailerBtn);
-          }
-
-          const favBtn = document.createElement("button");
-          favBtn.type = "button";
-          const isFav = favorites.has(film.id);
-          favBtn.className = isFav
-            ? "btn-hero-glass btn-fav-lg is-fav"
-            : "btn-hero-glass btn-fav-lg";
-          favBtn.setAttribute("aria-pressed", isFav ? "true" : "false");
-          favBtn.appendChild(
-            createSvg(
-              [
-                "M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .8-4.5 2-1.5-1.2-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7 7-7Z",
-              ],
-              "",
-              18,
-              18,
-              true
-            )
-          );
-          const favLbl = document.createElement("span");
-          favLbl.textContent = isFav ? "في المفضلة" : "حفظ في المفضلة";
-          favBtn.appendChild(favLbl);
-          favBtn.addEventListener("click", function () {
-            toggleFavorite(film);
-            const nowFav = favorites.has(film.id);
-            favBtn.classList.toggle("is-fav", nowFav);
-            favBtn.setAttribute("aria-pressed", nowFav ? "true" : "false");
-            favLbl.textContent = nowFav ? "في المفضلة" : "حفظ في المفضلة";
-          });
-          actions.appendChild(favBtn);
 
           info.appendChild(actions);
 
-          grid.appendChild(posterWrap);
-          grid.appendChild(info);
-          inner.appendChild(topBar);
-          inner.appendChild(grid);
-          hero.appendChild(backdrop);
-          hero.appendChild(scrim);
-          hero.appendChild(inner);
-          heroWrap.appendChild(hero);
-          page.appendChild(heroWrap);
-
-          // Body Below Banner:
-          // 1) Round actor photos row (صور الممثلين + أبرز الممثلين)
-          // 2) Director, Rating + Vote Count, Runtime, Genres, Production Company, Age Rating, Collection
-          // 3) Embedded YouTube Trailer (معرف الإعلان)
-          const detailBody = document.createElement("div");
-          detailBody.className = "film-detail-body";
-
-          // 1) Round Actor Photos Row
           if (film.castMembers && film.castMembers.length > 0) {
-            const actorsCard = document.createElement("section");
-            actorsCard.className = "detail-card";
-
-            const actorsHeading = document.createElement("h3");
-            actorsHeading.className = "detail-card-heading";
-            actorsHeading.textContent = "أبرز الممثلين";
-            actorsCard.appendChild(actorsHeading);
-
-            const actorsRow = document.createElement("div");
-            actorsRow.className = "actors-row";
+            const heroCast = document.createElement("div");
+            heroCast.className = "film-hero-cast";
+            heroCastRef = heroCast;
 
             film.castMembers.forEach(function (member) {
               const card = document.createElement("div");
@@ -6633,12 +7570,34 @@
 
               card.appendChild(avatar);
               card.appendChild(nameEl);
-              actorsRow.appendChild(card);
+              heroCast.appendChild(card);
             });
 
-            actorsCard.appendChild(actorsRow);
-            detailBody.appendChild(actorsCard);
+            info.appendChild(heroCast);
           }
+
+          [title, factsRowRef, kickerRef, synopsisElRef, actions, heroCastRef].forEach(
+            function (el) {
+              if (el) info.appendChild(el);
+            }
+          );
+
+          grid.appendChild(posterWrap);
+          grid.appendChild(info);
+          inner.appendChild(topBar);
+          inner.appendChild(grid);
+          hero.appendChild(backdrop);
+          hero.appendChild(scrim);
+          hero.appendChild(inner);
+          heroWrap.appendChild(hero);
+          page.appendChild(heroWrap);
+
+          // Body Below Banner:
+          // 1) Round actor photos row (صور الممثلين + أبرز الممثلين)
+          // 2) Director, Rating + Vote Count, Runtime, Genres, Production Company, Age Rating, Collection
+          // 3) Embedded YouTube Trailer (معرف الإعلان)
+          const detailBody = document.createElement("div");
+          detailBody.className = "film-detail-body";
 
           // 2) Structured Metadata & Credits Card (hide any empty field)
           const infoItems = [];
@@ -6662,7 +7621,7 @@
           }
 
           if (film.director) {
-            addInfoItem("المخرج", film.director);
+            addInfoItem(t("المخرج", "Director"), film.director);
           }
 
           if (film.rating || film.voteCount) {
@@ -6678,31 +7637,31 @@
               ratingVal.appendChild(starSpan);
               ratingVal.appendChild(rNum);
             }
-            if (film.voteCount) {
+            if (votesLabel(film)) {
               const vSpan = document.createElement("span");
               vSpan.className = "credit-sub";
               vSpan.textContent = film.rating
-                ? "(" + film.voteCount + ")"
-                : film.voteCount;
+                ? "(" + votesLabel(film) + ")"
+                : votesLabel(film);
               ratingVal.appendChild(vSpan);
             }
-            addInfoItem("التقييم", ratingVal);
+            addInfoItem(t("التقييم", "Rating"), ratingVal);
           }
 
           if (film.runtime) {
-            addInfoItem("المدة", film.runtime);
+            addInfoItem(t("المدة", "Runtime"), runtimeLabel(film));
           }
 
           if (film.genre) {
-            addInfoItem("النوع", film.genre);
+            addInfoItem(t("النوع", "Genre"), trList(film.genre));
           }
 
           if (film.production) {
-            addInfoItem("شركة الإنتاج", film.production);
+            addInfoItem(t("شركة الإنتاج", "Studio"), film.production);
           }
 
           if (film.ageRating) {
-            addInfoItem("التصنيف العمري", film.ageRating);
+            addInfoItem(t("التصنيف العمري", "Age rating"), film.ageRating);
           }
 
           if (film.collection) {
@@ -6713,7 +7672,7 @@
             colBtn.addEventListener("click", function () {
               navigateTo("collection", film.collection);
             });
-            addInfoItem("المجموعة", colBtn);
+            addInfoItem(t("المجموعة", "Collection"), colBtn);
           }
 
           if (infoItems.length > 0) {
@@ -6721,7 +7680,7 @@
             infoCard.className = "detail-card";
             const infoHeading = document.createElement("h3");
             infoHeading.className = "detail-card-heading";
-            infoHeading.textContent = "معلومات الفيلم";
+            infoHeading.textContent = t("معلومات الفيلم", "Film info");
 
             const list = document.createElement("div");
             list.className = "credits-list";
@@ -6731,7 +7690,6 @@
 
             infoCard.appendChild(infoHeading);
             infoCard.appendChild(list);
-            detailBody.appendChild(infoCard);
           }
 
           // 3) Embedded YouTube Trailer (from معرف الإعلان — hidden if empty)
@@ -6744,7 +7702,7 @@
             head.className = "trailer-player-head";
             const h3 = document.createElement("h3");
             h3.className = "trailer-player-title";
-            h3.textContent = "الإعلان الرسمي — " + film.name;
+            h3.textContent = t("الإعلان الرسمي — ", "Official trailer — ") + film.name;
             head.appendChild(h3);
 
             const frameWrap = document.createElement("div");
@@ -6768,8 +7726,105 @@
             detailBody.appendChild(trailerCard);
           }
 
-          if (detailBody.childElementCount > 0) {
-            page.appendChild(detailBody);
+          // Assemble a two-column film layout: content column + info sidebar
+          const filmLayout = document.createElement("div");
+          filmLayout.className = "film-layout";
+          const filmMain = document.createElement("div");
+          filmMain.className = "film-main";
+          const filmSide = document.createElement("div");
+          filmSide.className = "film-side";
+
+          const mainCards = [];
+          Array.prototype.slice.call(detailBody.children).forEach(function (child) {
+            if (child.querySelector && child.querySelector(".credits-list")) {
+              filmSide.appendChild(child);
+            } else if (child !== trailerCardRef) {
+              mainCards.push(child);
+            }
+          });
+
+          const relatedForSide = allFilms
+            .filter(function (f) {
+              return f.id !== film.id && f.category === film.category;
+            })
+            .sort(function (a, b) {
+              const aP = a.posterUrl ? 1 : 0;
+              const bP = b.posterUrl ? 1 : 0;
+              if (bP !== aP) return bP - aP;
+              return (b.year || 0) - (a.year || 0);
+            })
+            .slice(0, 10);
+
+          if (trailerCardRef || relatedForSide.length > 0) {
+            const watchRow = document.createElement("div");
+            watchRow.className = "film-watch-row";
+
+            if (trailerCardRef) {
+              const trailerCol = document.createElement("div");
+              trailerCol.className = "film-watch-trailer";
+              trailerCol.appendChild(trailerCardRef);
+              watchRow.appendChild(trailerCol);
+            }
+
+            if (relatedForSide.length > 0) {
+              const sideCol = document.createElement("aside");
+              sideCol.className = "film-watch-side";
+
+              const sideHead = document.createElement("h3");
+              sideHead.className = "film-watch-side-title";
+              sideHead.textContent = t("اقتراحات", "Suggestions");
+              sideCol.appendChild(sideHead);
+
+              const sideList = document.createElement("div");
+              sideList.className = "film-watch-list";
+
+              relatedForSide.forEach(function (item) {
+                const row = document.createElement("button");
+                row.type = "button";
+                row.className = "film-watch-item";
+
+                const thumb = document.createElement("span");
+                thumb.className = "film-watch-thumb";
+                if (item.posterUrl) {
+                  const im = document.createElement("img");
+                  im.src = item.posterUrl;
+                  im.alt = item.name;
+                  im.loading = "lazy";
+                  im.referrerPolicy = "no-referrer";
+                  thumb.appendChild(im);
+                } else {
+                  const nm = document.createElement("span");
+                  nm.className = "film-watch-fallback";
+                  nm.textContent = item.name;
+                  thumb.appendChild(nm);
+                }
+
+                row.appendChild(thumb);
+                row.title = item.name;
+                row.setAttribute("aria-label", item.name);
+                row.addEventListener("click", function () {
+                  openFilmDetails(item);
+                });
+                sideList.appendChild(row);
+              });
+
+              sideCol.appendChild(sideList);
+              watchRow.appendChild(sideCol);
+            }
+
+            page.appendChild(watchRow);
+          }
+
+          mainCards.forEach(function (card) {
+            filmMain.appendChild(card);
+          });
+
+          filmLayout.appendChild(filmMain);
+          if (filmSide.childElementCount > 0) {
+            filmLayout.appendChild(filmSide);
+          }
+          if (filmLayout.childElementCount > 0) {
+            page.appendChild(filmLayout);
           }
 
           // Same Collection Shelf (if collection exists and has other films)
@@ -6786,7 +7841,7 @@
               tCol.className = "section-title-col";
               const h3 = document.createElement("h3");
               h3.className = "section-title";
-              h3.textContent = "باقي أفلام سلسلة " + film.collection;
+              h3.textContent = t("باقي أفلام سلسلة ", "More from ") + film.collection;
               tCol.appendChild(h3);
               hdr.appendChild(tCol);
 
@@ -6799,54 +7854,6 @@
               colSec.appendChild(track);
               page.appendChild(colSec);
             }
-          }
-
-          // Related films from the same category
-          const related = allFilms
-            .filter(function (f) {
-              return f.id !== film.id && f.category === film.category;
-            })
-            .sort(function (a, b) {
-              const aP = a.posterUrl ? 1 : 0;
-              const bP = b.posterUrl ? 1 : 0;
-              if (bP !== aP) return bP - aP;
-              return (b.year || 0) - (a.year || 0);
-            })
-            .slice(0, 14);
-
-          if (related.length > 0) {
-            const relSec = document.createElement("section");
-            relSec.className = "film-detail-related";
-
-            const hdr = document.createElement("div");
-            hdr.className = "section-header";
-            const tCol = document.createElement("div");
-            tCol.className = "section-title-col";
-            const h3 = document.createElement("h3");
-            h3.className = "section-title";
-            h3.textContent = "أفلام أخرى من " + film.category;
-            tCol.appendChild(h3);
-
-            const moreBtn = document.createElement("button");
-            moreBtn.type = "button";
-            moreBtn.className = "text-action-btn";
-            moreBtn.textContent = "عرض القسم بالكامل";
-            moreBtn.addEventListener("click", function () {
-              navigateTo("category", film.category);
-            });
-
-            hdr.appendChild(tCol);
-            hdr.appendChild(moreBtn);
-
-            const track = document.createElement("div");
-            track.className = "shelf-track";
-            for (let i = 0; i < related.length; i++) {
-              track.appendChild(getOrCreateCard(related[i]));
-            }
-
-            relSec.appendChild(hdr);
-            relSec.appendChild(track);
-            page.appendChild(relSec);
           }
 
           appRoot.replaceChildren(page);
@@ -6948,6 +7955,7 @@
 
         function openFilmDetails(film) {
           if (!film) return;
+          pingCounter("view", film.name);
           if (megaMenuOpen) setMegaMenuOpen(false);
           if (currentPage !== "film") {
             previousPageContext = {
@@ -7253,15 +8261,18 @@
               const yearText =
                 sheetYearNum !== null ? String(sheetYearNum) : rawYearText;
 
-              const runtime = formatRuntimeDisplay(
-                getCellDisplayText(row, colsMap.runtime, true)
-              );
+              const runtimeRaw = getCellDisplayText(row, colsMap.runtime, true);
+              const runtime = formatRuntimeDisplay(runtimeRaw);
               const genre = getCellDisplayText(row, colsMap.genre, true);
               const synopsis = getCellDisplayText(row, colsMap.synopsis, false);
+              const synopsisEn = getCellDisplayText(row, colsMap.synopsisEn, false);
               const rating = getCellDisplayText(row, colsMap.rating, true);
-              const voteCount = formatVoteCount(
-                getCellDisplayText(row, colsMap.voteCount, false)
+              const voteCountRaw = getCellDisplayText(
+                row,
+                colsMap.voteCount,
+                false
               );
+              const voteCount = formatVoteCount(voteCountRaw);
               const director = getCellDisplayText(row, colsMap.director, false);
               const rawCast = getCellDisplayText(row, colsMap.cast, false);
               const rawCastPhotos = getCellDisplayText(
@@ -7340,11 +8351,14 @@
                 year: year,
                 yearText: yearText,
                 runtime: runtime,
+                runtimeRaw: runtimeRaw,
                 genre: genre,
                 genreKey: genre.toLowerCase(),
                 synopsis: synopsis,
+                synopsisEn: synopsisEn,
                 rating: rating,
                 voteCount: voteCount,
+                voteCountRaw: voteCountRaw,
                 director: director,
                 directorKey: director.toLowerCase(),
                 cast: cast,
